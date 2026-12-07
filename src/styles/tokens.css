@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Theme: Luminous Silica (Light · Modern Quantum) */
+/* Fonts: Plus Jakarta Sans + Inter */
+:root {
+  --bg-canvas: #FAFAFD;
+  --bg-surface: rgba(255, 255, 255, 0.84);
+  --bg-elevated: #EEF2FF;
+  --border-subtle: #DDD6FE;
+  --text-primary: #1E1B4B;
+  --text-secondary: #4B5563;
+  --accent-primary: #4338CA;
+  --accent-secondary: #0D9488;
+  --accent-danger: #D97706;
+  --accent-success: #0D9488;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --bg-pattern: radial-gradient(circle at 80% 20%, rgba(67, 56, 202, 0.065), transparent 45%), radial-gradient(circle at 15% 80%, rgba(13, 148, 136, 0.06), transparent 45%);
+  --surface-backdrop: blur(10px);
+  --card-shadow: 0 6px 24px -6px rgba(67, 56, 202, 0.09);
+  --danger-soft: rgba(217, 119, 6, 0.09);
+  --font-persian: 'Vazirmatn', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono-sci {
+  font-family: var(--font-mono);
+}
+
+.font-persian {
+  font-family: var(--font-persian);
+}

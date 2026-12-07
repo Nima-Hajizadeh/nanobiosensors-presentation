@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nanobiosensors Presentation — Theme Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* =========================================================
+       STUDIO CHROME (Neutral, distraction-free)
+       ========================================================= */
+    :root {
+      --studio-bg: #121316;
+      --studio-panel: #181a1f;
+      --studio-border: rgba(255, 255, 255, 0.08);
+      --studio-text: #f4f4f5;
+      --studio-muted: #9ca3af;
+      --studio-accent: #e4e4e7;
+      --studio-hover: rgba(255, 255, 255, 0.06);
+      --studio-active: rgba(255, 255, 255, 0.11);
+
+      /* Active Slide Theme Tokens (overwritten dynamically by JS) */
+      --bg-canvas: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #F1F5F9;
+      --border-subtle: #CBD5E1;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --accent-primary: #0F4C5C;
+      --accent-secondary: #C87D2F;
+      --accent-danger: #BE123C;
+      --accent-success: #047857;
+      --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --bg-pattern: radial-gradient(circle at 85% 15%, rgba(15, 76, 92, 0.05) 0%, transparent 55%);
+      --bg-pattern-size: auto;
+      --surface-backdrop: none;
+      --card-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.06);
+      --danger-soft: rgba(190, 18, 60, 0.08);
+      --primary-soft: rgba(15, 76, 92, 0.09);
+      --secondary-soft: rgba(200, 125, 47, 0.12);
+      --hud-bg: #0b1219;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: var(--studio-bg);
+      color: var(--studio-text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      grid-template-rows: 56px 1fr;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* ---------- Top Toolbar ---------- */
+    .topbar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      background: var(--studio-panel);
+      border-bottom: 1px solid var(--studio-border);
+      gap: 12px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22d3ee, #f59e0b);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--studio-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slide-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--studio-border);
+    }
+
+    .slide-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--studio-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .slide-tab:hover {
+      color: var(--studio-text);
+      background: var(--studio-hover);
+    }
+
+    .slide-tab.active {
+      background: rgba(255, 255, 255, 0.13);
+      color: #ffffff;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .studio-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--studio-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--studio-text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .studio-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .studio-btn:active {
+      transform: scale(0.98);
+    }
+
+    .studio-btn.active {
+      background: #f4f4f5;
+      color: #111827;
+      border-color: #f4f4f5;
+    }
+
+    .studio-btn.primary {
+      background: #27272a;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .studio-btn.primary:hover {
+      background: #3f3f46;
+    }
+
+    /* ---------- Left Sidebar ---------- */
+    .sidebar {
+      background: var(--studio-panel);
+      border-right: 1px solid var(--studio-border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      padding: 12px 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--studio-muted);
+    }
+
+    .theme-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .theme-list::-webkit-scrollbar {
+      width: 5px;
+    }
+    .theme-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 99px;
+    }
+
+    .theme-item {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--studio-text);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-item:hover {
+      background: var(--studio-hover);
+    }
+
+    .theme-item.active {
+      background: var(--studio-active);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .theme-item-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .theme-item-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .theme-item-tag {
+      font-size: 10.5px;
+      color: var(--studio-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .theme-item-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .swatch-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--studio-muted);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 4px;
+      padding: 1px 5px;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .sidebar-footer {
+      padding: 10px 14px;
+      border-top: 1px solid var(--studio-border);
+      font-size: 11px;
+      color: var(--studio-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ---------- Main Stage ---------- */
+    .stage-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 26px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #1c1f26 0%, #101114 100%);
+    }
+
+    /* 16:9 Responsive Viewport */
+    .slide-viewport {
+      width: min(100%, calc((100vh - 96px) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background-color: var(--bg-canvas);
+      background-image: var(--bg-pattern);
+      background-size: var(--bg-pattern-size);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 28px 70px -15px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255,255,255,0.06);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition:
+        background-color 0.35s ease,
+        color 0.35s ease,
+        border-color 0.35s ease;
+    }
+
+    /* Slide Header & Footer inside 16:9 */
+    .slide-chrome-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 28px 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .slide-chrome-top .deck-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .slide-chrome-top .deck-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+    }
+
+    .slide-body {
+      flex: 1;
+      padding: 10px 28px 18px;
+      display: none;
+      min-height: 0;
+    }
+
+    .slide-body.active {
+      display: grid;
+      animation: slideFadeIn 0.24s ease;
+    }
+
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-chrome-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 28px 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       SLIDE A — HERO & HARDWARE PHOTO HUD
+       ========================================================= */
+    .slide-a {
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: 12px;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--accent-primary);
+      border-radius: 2px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3.05vw, 40px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .hero-title .highlight {
+      color: var(--accent-primary);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(12.5px, 1.25vw, 15.5px);
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 52ch;
+      margin-bottom: 20px;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric-badge {
+      background: var(--bg-surface);
+      backdrop-filter: var(--surface-backdrop);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow: var(--card-shadow);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: clamp(13px, 1.35vw, 16px);
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 3px;
+    }
+
+    .metric-label {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      line-height: 1.3;
+    }
+
+    /* Photo HUD Frame */
+    .hud-frame {
+      background: var(--bg-surface);
+      backdrop-filter: var(--surface-backdrop);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      height: 100%;
+      max-height: 100%;
+      justify-content: center;
+    }
+
+    .hud-viewport {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--hud-bg);
+      border: 1px solid var(--border-subtle);
+      aspect-ratio: 4 / 3;
+      width: 100%;
+    }
+
+    .hud-viewport svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hud-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-secondary);
+      padding: 0 2px;
+    }
+
+    .hud-caption strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* =========================================================
+       SLIDE B — INTERACTIVE PHYSICS SIMULATION
+       ========================================================= */
+    .slide-b {
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .sim-card {
+      background: var(--bg-surface);
+      backdrop-filter: var(--surface-backdrop);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .sim-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sim-title {
+      font-family: var(--font-display);
+      font-size: clamp(14px, 1.45vw, 18px);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .sim-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .sim-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-primary);
+      white-space: nowrap;
+    }
+
+    /* AuNP LSPR visual area */
+    .lspr-stage {
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 10px;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .lspr-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 8px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lspr-box svg {
+      width: 100%;
+      height: auto;
+      max-height: 145px;
+    }
+
+    .aunp-particle {
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .aunp-linker {
+      opacity: 0;
+      transition: opacity 0.45s ease 0.25s;
+    }
+
+    .lspr-aggregated .aunp-linker {
+      opacity: 1;
+    }
+
+    .vial-liquid {
+      transition: fill 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .spectrum-curve {
+      transition: d 0.7s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.7s ease;
+    }
+
+    .sim-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .sim-action-btn {
+      appearance: none;
+      border: 1px solid var(--accent-primary);
+      background: var(--accent-primary);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.18s ease, background 0.25s ease;
+    }
+
+    .sim-action-btn:hover {
+      opacity: 0.92;
+    }
+
+    .sim-action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .sim-action-btn.is-reset {
+      background: transparent;
+      color: var(--accent-primary);
+    }
+
+    .sim-readout {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .sim-readout strong {
+      color: var(--text-primary);
+    }
+
+    /* Quantum Dot visual area */
+    .qd-stage {
+      flex: 1;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 8px 12px;
+      min-height: 0;
+    }
+
+    .qd-svg-wrap {
+      width: 150px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qd-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 130px;
+    }
+
+    .qd-stat {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      padding: 6px 10px;
+    }
+
+    .qd-stat-label {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .qd-stat-val {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .qd-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qd-slider {
+      flex: 1;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       SLIDE C — DATA TABLE & CHALLENGE CALLOUT
+       ========================================================= */
+    .slide-c {
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .table-card {
+      background: var(--bg-surface);
+      backdrop-filter: var(--surface-backdrop);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(16px, 1.7vw, 22px);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .nano-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      margin-top: 2px;
+    }
+
+    .nano-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      padding: 8px 10px;
+      border-bottom: 1.5px solid var(--border-subtle);
+      background: var(--bg-elevated);
+    }
+
+    .nano-table th:first-child { border-radius: 6px 0 0 0; }
+    .nano-table th:last-child { border-radius: 0 6px 0 0; }
+
+    .nano-table td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    .nano-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mat-name {
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    .lod-mono {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    /* Crisis Callout Card */
+    .crisis-card {
+      background: var(--danger-soft);
+      border: 1.5px solid var(--accent-danger);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .crisis-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      background: var(--accent-danger);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 9px;
+      border-radius: 5px;
+    }
+
+    .crisis-title {
+      font-family: var(--font-display);
+      font-size: clamp(15px, 1.55vw, 19px);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .crisis-text {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .debye-meter {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .debye-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-primary);
+    }
+
+    .debye-bar-track {
+      height: 7px;
+      border-radius: 99px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .debye-bar-fill {
+      height: 100%;
+      width: 12%;
+      background: var(--accent-danger);
+      border-radius: 99px;
+    }
+
+    /* =========================================================
+       COMPARE ALL 10 GRID MODE
+       ========================================================= */
+    .compare-grid {
+      display: none;
+      width: 100%;
+      height: 100%;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-content: stretch;
+    }
+
+    .stage-wrapper.compare-mode .slide-viewport {
+      display: none;
+    }
+
+    .stage-wrapper.compare-mode .compare-grid {
+      display: grid;
+      animation: slideFadeIn 0.22s ease;
+    }
+
+    .mini-card {
+      appearance: none;
+      text-align: left;
+      border-radius: 11px;
+      padding: 12px 13px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    .mini-card.selected {
+      outline: 2.5px solid #ffffff;
+      outline-offset: 2px;
+    }
+
+    .mini-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .mini-key {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .mini-tag {
+      font-size: 9.5px;
+      opacity: 0.8;
+    }
+
+    .mini-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.18;
+    }
+
+    .mini-sub {
+      font-size: 10.5px;
+      line-height: 1.35;
+      opacity: 0.85;
+    }
+
+    .mini-preview-box {
+      border-radius: 7px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .mini-swatches {
+      display: flex;
+      gap: 4px;
+    }
+
+    .mini-swatches span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(128, 128, 128, 0.35);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 24px;
+      background: #18181b;
+      color: #fafafa;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1120px) {
+      .app-shell {
+        grid-template-columns: 230px 1fr;
+      }
+      .compare-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+        overflow-y: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP TOOLBAR -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <div class="brand-title">Nanobiosensors · Theme Studio</div>
+          <div class="brand-sub" id="activeThemeMeta">1. Clinical Porcelain · Plus Jakarta Sans + Inter</div>
+        </div>
+      </div>
+
+      <nav class="slide-tabs" aria-label="Sample slides">
+        <button class="slide-tab active" data-slide="0">Slide A · Hero &amp; HUD</button>
+        <button class="slide-tab" data-slide="1">Slide B · Physics Sim</button>
+        <button class="slide-tab" data-slide="2">Slide C · Data &amp; Crisis</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="studio-btn" id="compareBtn" title="Toggle 10-theme comparison grid">
+          Compare All 10
+        </button>
+        <button class="studio-btn primary" id="copySpecBtn" title="Copy :root CSS variables & font spec">
+          Copy Selected Theme Spec
+        </button>
+      </div>
+    </header>
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span>Curated Palettes (10)</span>
+        <span>Keys 1–0</span>
+      </div>
+      <div class="theme-list" id="themeList"></div>
+      <div class="sidebar-footer">
+        <span>← / → Switch Slides</span>
+        <span>16:9 Stage</span>
+      </div>
+    </aside>
+
+    <!-- MAIN STAGE -->
+    <main class="stage-wrapper" id="stageWrapper">
+      <!-- 16:9 SLIDE VIEWPORT -->
+      <section class="slide-viewport" aria-label="16:9 Presentation Slide Preview">
+        <div class="slide-chrome-top">
+          <span class="deck-pill"><span class="deck-pill-dot"></span> NANOBIOSENSORS · 40-MIN LECTURE</span>
+          <span id="slideCounter">SLIDE 01 / 03</span>
+        </div>
+
+        <!-- SLIDE A: HERO & HARDWARE PHOTO HUD -->
+        <div class="slide-body slide-a active" data-slide-panel="0">
+          <div>
+            <div class="hero-eyebrow">Act I · Single-Molecule Transduction</div>
+            <h1 class="hero-title">
+              Nanobiosensors at the <span class="highlight">Femtomolar Limit</span>
+            </h1>
+            <p class="hero-subtitle">
+              Integrating localized surface plasmon resonance, quantum confinement, and solid-state nanopores for real-time clinical diagnostics over point-of-care hardware.
+            </p>
+            <div class="metric-row">
+              <div class="metric-badge">
+                <div class="metric-value">10⁻¹⁵ M LoD</div>
+                <div class="metric-label">Sub-femtomolar detection threshold</div>
+              </div>
+              <div class="metric-badge">
+                <div class="metric-value">0.7 nm Debye</div>
+                <div class="metric-label">Physiological 1× PBS screening</div>
+              </div>
+              <div class="metric-badge">
+                <div class="metric-value">3 Acts / 40 min</div>
+                <div class="metric-label">Physics → Devices → Clinic</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Realistic Photo HUD Frame -->
+          <div class="hud-frame">
+            <div class="hud-viewport">
+              <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simulated SEM micrograph and Oxford Nanopore MinION HUD">
+                <defs>
+                  <radialGradient id="semGlow" cx="50%" cy="50%" r="60%">
+                    <stop offset="0%" stop-color="#1e293b" />
+                    <stop offset="100%" stop-color="#05080d" />
+                  </radialGradient>
+                  <radialGradient id="auRod" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#fde68a" />
+                    <stop offset="55%" stop-color="#d97706" />
+                    <stop offset="100%" stop-color="#78350f" />
+                  </radialGradient>
+                  <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+                    <line x1="0" y1="0" x2="4" y2="0" stroke="rgba(255,255,255,0.035)" stroke-width="1" />
+                  </pattern>
+                </defs>
+                <rect width="400" height="300" fill="url(#semGlow)" />
+                <rect width="400" height="300" fill="url(#scanlines)" />
+
+                <!-- Nanopore / AuNR Array Micrograph Simulation -->
+                <g opacity="0.88">
+                  <circle cx="115" cy="95" r="24" fill="#0f172a" stroke="#475569" stroke-width="2" />
+                  <circle cx="115" cy="95" r="10" fill="#020617" stroke="#94a3b8" stroke-width="1.2" />
+                  <circle cx="200" cy="140" r="32" fill="#0f172a" stroke="#64748b" stroke-width="2.2" />
+                  <circle cx="200" cy="140" r="13" fill="#020617" stroke="var(--accent-primary)" stroke-width="2" />
+                  <circle cx="285" cy="100" r="21" fill="#0f172a" stroke="#475569" stroke-width="1.8" />
+                  <circle cx="285" cy="100" r="8" fill="#020617" stroke="#94a3b8" stroke-width="1" />
+                  <circle cx="150" cy="210" r="22" fill="#0f172a" stroke="#475569" stroke-width="1.8" />
+                  <circle cx="150" cy="210" r="9" fill="#020617" stroke="#94a3b8" stroke-width="1" />
+                  <circle cx="268" cy="205" r="26" fill="#0f172a" stroke="#475569" stroke-width="2" />
+                  <circle cx="268" cy="205" r="10" fill="#020617" stroke="#94a3b8" stroke-width="1.2" />
+
+                  <!-- Functionalized AuNPs around central pore -->
+                  <circle cx="172" cy="126" r="4.5" fill="url(#auRod)" />
+                  <circle cx="228" cy="124" r="4.5" fill="url(#auRod)" />
+                  <circle cx="182" cy="166" r="4.5" fill="url(#auRod)" />
+                  <circle cx="222" cy="164" r="4.5" fill="url(#auRod)" />
+                </g>
+
+                <!-- HUD Reticle & Corner Brackets -->
+                <g stroke="rgba(248, 250, 252, 0.55)" stroke-width="1.2" fill="none">
+                  <path d="M16 32 L16 16 L32 16" />
+                  <path d="M368 16 L384 16 L384 32" />
+                  <path d="M16 268 L16 284 L32 284" />
+                  <path d="M368 284 L384 284 L384 268" />
+                  <circle cx="200" cy="140" r="46" stroke-dasharray="4 4" stroke="var(--accent-secondary)" />
+                  <line x1="200" y1="84" x2="200" y2="100" stroke="var(--accent-secondary)" />
+                  <line x1="200" y1="180" x2="200" y2="196" stroke="var(--accent-secondary)" />
+                </g>
+
+                <!-- Top-left HUD Telemetry -->
+                <text x="26" y="34" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">
+                  SEM / MinION FLOW CELL · 15.0 kV
+                </text>
+                <text x="26" y="48" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8.5">
+                  MAG ×85,000 · WD 4.2 mm
+                </text>
+
+                <!-- Scale Bar -->
+                <g transform="translate(282, 266)">
+                  <line x1="0" y1="0" x2="80" y2="0" stroke="#f8fafc" stroke-width="2.5" />
+                  <line x1="0" y1="-4" x2="0" y2="4" stroke="#f8fafc" stroke-width="1.5" />
+                  <line x1="80" y1="-4" x2="80" y2="4" stroke="#f8fafc" stroke-width="1.5" />
+                  <text x="40" y="-7" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="9">
+                    200 nm
+                  </text>
+                </g>
+              </svg>
+            </div>
+            <div class="hud-caption">
+              <span><strong>FIG 1.2</strong> · Solid-State Nanopore + AuNP</span>
+              <span>Photo HUD Frame</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE B: INTERACTIVE PHYSICS SIMULATION -->
+        <div class="slide-body slide-b" data-slide-panel="1">
+          <!-- Left Sim: AuNP LSPR Assay -->
+          <div class="sim-card">
+            <div class="sim-header">
+              <div>
+                <div class="sim-title">AuNP LSPR Colorimetric Assay</div>
+                <div class="sim-sub">Plasmon coupling shifts extinction peak on target binding</div>
+              </div>
+              <span class="sim-pill" id="lsprPeakBadge">λ_max = 520 nm</span>
+            </div>
+
+            <div class="lspr-stage" id="lsprStage">
+              <!-- Cuvette + Dispersed/Aggregated AuNPs -->
+              <div class="lspr-box">
+                <svg viewBox="0 0 180 155" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="goldNP" cx="35%" cy="35%" r="65%">
+                      <stop offset="0%" stop-color="#fef08a" />
+                      <stop offset="50%" stop-color="#f59e0b" />
+                      <stop offset="100%" stop-color="#b45309" />
+                    </radialGradient>
+                  </defs>
+                  <!-- Vial on left -->
+                  <rect x="12" y="24" width="38" height="106" rx="6" fill="none" stroke="var(--text-secondary)" stroke-width="1.6" />
+                  <rect id="vialLiquid" class="vial-liquid" x="14" y="54" width="34" height="74" rx="4" fill="#be123c" opacity="0.88" />
+                  <rect x="10" y="18" width="42" height="7" rx="2" fill="var(--text-secondary)" opacity="0.45" />
+                  <text x="31" y="146" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="8.5">VIAL</text>
+
+                  <!-- Zoomed AuNP Chamber on right -->
+                  <rect x="64" y="16" width="106" height="114" rx="8" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="1.2" />
+                  <g id="aunpGroup">
+                    <!-- Linker bridges (visible when aggregated) -->
+                    <g class="aunp-linker" stroke="var(--accent-primary)" stroke-width="2" stroke-linecap="round">
+                      <line x1="98" y1="54" x2="112" y2="54" />
+                      <line x1="105" y1="54" x2="105" y2="68" />
+                      <line x1="128" y1="88" x2="142" y2="94" />
+                      <line x1="88" y1="96" x2="100" y2="102" />
+                    </g>
+                    <!-- 9 Gold Nanoparticles with individual data-agg transforms -->
+                    <circle class="aunp-particle" data-dx="0" data-dy="0" data-ax="10" data-ay="10" cx="86" cy="40" r="6.5" fill="url(#goldNP)" />
+                    <circle class="aunp-particle" data-dx="0" data-dy="0" data-ax="-6" data-ay="14" cx="120" cy="36" r="6.5" fill="url(#goldNP)" />
+                    <circle class="aunp-particle" data-dx="0" data-dy="0" data-ax="-44" data-ay="28" cx="148" cy="42" r="6.5" fill="url(#goldNP)" />
+                    <circle class="aunp-particle" data-dx="0" data-dy="0" data-ax="34" data-ay="14" cx="92" cy="72" r="6.5" fill="url(#goldNP)" />
+                    <circle class="aunp-particle" data-dx="0" data-dy="0" data-ax="16" data-ay="16" cx="122" cy="74" r="6.5" fill="url(#goldNP)" />
+                    <circle class="aunp-particle" data-dx="0" data-dy="0" data-ax="-8" data-ay="18" cx="152" cy="76" r="6.5" fill="url(#goldNP)" />
+                    <circle class="aunp-particle" data-dx="0" data-dy="0" data-ax="4" data-ay="-6" cx="84" cy="106" r="6.5" fill="url(#goldNP)" />
+                    <circle class="aunp-particle" data-dx="0" data-dy="0" data-ax="-14" data-ay="-6" cx="118" cy="108" r="6.5" fill="url(#goldNP)" />
+                    <circle class="aunp-particle" data-dx="0" data-dy="0" data-ax="-38" data-ay="-6" cx="148" cy="108" r="6.5" fill="url(#goldNP)" />
+                  </g>
+                  <text x="117" y="146" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="8.5" id="aunpStateLabel">DISPERSED</text>
+                </svg>
+              </div>
+
+              <!-- UV-Vis Absorption Spectrum -->
+              <div class="lspr-box">
+                <svg viewBox="0 0 220 155" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Axes -->
+                  <line x1="26" y1="18" x2="26" y2="124" stroke="var(--border-subtle)" stroke-width="1.4" />
+                  <line x1="26" y1="124" x2="206" y2="124" stroke="var(--border-subtle)" stroke-width="1.4" />
+                  <!-- Reference dashed line at 520nm & 615nm -->
+                  <line x1="88" y1="26" x2="88" y2="124" stroke="var(--border-subtle)" stroke-dasharray="3 3" />
+                  <line x1="146" y1="26" x2="146" y2="124" stroke="var(--border-subtle)" stroke-dasharray="3 3" />
+
+                  <path
+                    id="spectrumCurve"
+                    class="spectrum-curve"
+                    d="M 28 120 C 52 118, 70 30, 88 28 C 106 26, 122 116, 204 121"
+                    fill="none"
+                    stroke="#be123c"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+
+                  <text x="88" y="138" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="8.5">520 nm</text>
+                  <text x="146" y="138" text-anchor="middle" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="8.5">615 nm</text>
+                  <text x="14" y="72" text-anchor="middle" transform="rotate(-90 14 72)" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="8.5">ABS</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="sim-controls">
+              <button class="sim-action-btn" id="lsprToggleBtn">+ Add Target Analyte</button>
+              <span class="sim-readout" id="lsprReadout">State: <strong>Ruby Red (Monodisperse)</strong></span>
+            </div>
+          </div>
+
+          <!-- Right Sim: Quantum Dot Size Tuner -->
+          <div class="sim-card">
+            <div class="sim-header">
+              <div>
+                <div class="sim-title">Quantum Dot Size Tuner</div>
+                <div class="sim-sub">Quantum confinement tunes emission across visible spectrum</div>
+              </div>
+              <span class="sim-pill" id="qdSizeBadge">4.2 nm</span>
+            </div>
+
+            <div class="qd-stage">
+              <div class="qd-svg-wrap">
+                <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="qdGlowGrad" cx="50%" cy="50%" r="50%">
+                      <stop id="qdGlowInner" offset="0%" stop-color="#22c55e" stop-opacity="0.95" />
+                      <stop id="qdGlowMid" offset="48%" stop-color="#22c55e" stop-opacity="0.32" />
+                      <stop offset="100%" stop-color="#22c55e" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <!-- Outer Emission Aura -->
+                  <circle id="qdAura" cx="80" cy="80" r="56" fill="url(#qdGlowGrad)" />
+                  <!-- Ligand Shell Ring -->
+                  <circle id="qdShell" cx="80" cy="80" r="28" fill="none" stroke="var(--text-secondary)" stroke-dasharray="3 3" stroke-width="1.2" opacity="0.55" />
+                  <!-- Semiconductor Core -->
+                  <circle id="qdCore" cx="80" cy="80" r="21" fill="#22c55e" stroke="#ffffff" stroke-width="1.5" />
+                </svg>
+              </div>
+
+              <div class="qd-metrics">
+                <div class="qd-stat">
+                  <div class="qd-stat-label">Emission λ_em</div>
+                  <div class="qd-stat-val" id="qdLambdaVal">536 nm</div>
+                </div>
+                <div class="qd-stat">
+                  <div class="qd-stat-label">Bandgap E_g</div>
+                  <div class="qd-stat-val" id="qdBandgapVal">2.31 eV</div>
+                </div>
+                <div class="qd-stat">
+                  <div class="qd-stat-label">Color Band</div>
+                  <div class="qd-stat-val" id="qdColorName">Emerald Green</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="qd-slider-row">
+              <span class="sim-readout"><strong>2 nm</strong></span>
+              <input
+                type="range"
+                id="qdSlider"
+                class="qd-slider"
+                min="2.0"
+                max="10.0"
+                step="0.1"
+                value="4.2"
+                aria-label="Quantum dot diameter in nanometers"
+              />
+              <span class="sim-readout"><strong>10 nm</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE C: DATA TABLE & CHALLENGE CALLOUT -->
+        <div class="slide-body slide-c" data-slide-panel="2">
+          <div class="table-card">
+            <div>
+              <h2 class="section-heading">Nanomaterial Transducer Benchmark</h2>
+              <p class="section-sub">Comparative sensitivity, readout modality, and architectural trade-offs</p>
+            </div>
+            <table class="nano-table">
+              <thead>
+                <tr>
+                  <th>Nanomaterial</th>
+                  <th>Transduction</th>
+                  <th>Typical LoD</th>
+                  <th>Key Advantage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mat-name">AuNPs</td>
+                  <td>LSPR / Colorimetric</td>
+                  <td class="lod-mono">10⁻¹² – 10⁻¹⁵ M</td>
+                  <td>Visual readout, high extinction coeff.</td>
+                </tr>
+                <tr>
+                  <td class="mat-name">CNTs</td>
+                  <td>FET Conductance</td>
+                  <td class="lod-mono">10⁻¹⁴ M</td>
+                  <td>1D ballistic transport, label-free</td>
+                </tr>
+                <tr>
+                  <td class="mat-name">Graphene / rGO</td>
+                  <td>Electrochemical / FET</td>
+                  <td class="lod-mono">10⁻¹⁵ M</td>
+                  <td>Maximal surface-to-volume ratio</td>
+                </tr>
+                <tr>
+                  <td class="mat-name">QDs</td>
+                  <td>FRET / Photoluminescence</td>
+                  <td class="lod-mono">10⁻¹³ M</td>
+                  <td>Size-tunable narrow emission</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Crisis Callout Card -->
+          <aside class="crisis-card">
+            <div>
+              <span class="crisis-badge">CRITICAL BOTTLENECK</span>
+              <h3 class="crisis-title" style="margin-top: 10px;">
+                Real-World Crisis: Biofouling &amp; Debye Length
+              </h3>
+              <p class="crisis-text" style="margin-top: 8px;">
+                In undiluted serum (150 mM NaCl), electric double-layer screening compresses the Debye length (<strong>λ_D ≈ 0.7 nm</strong>) far below the size of capture antibodies (~12 nm), while non-specific protein adsorption clogs sensor surfaces.
+              </p>
+            </div>
+
+            <div class="debye-meter">
+              <div class="debye-row">
+                <span>λ_D in 1× PBS (0.7 nm)</span>
+                <span>vs. IgG (12 nm)</span>
+              </div>
+              <div class="debye-bar-track">
+                <div class="debye-bar-fill"></div>
+              </div>
+              <div class="crisis-text" style="font-size: 10.5px;">
+                Mitigation: PEG/zwitterionic antifouling brushes &amp; aptamer receptors (&lt;2 nm).
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="slide-chrome-bottom">
+          <span>Dr. / Presenter · Nanobiosensors Lecture</span>
+          <span id="slideThemeFooter">Theme: Clinical Porcelain</span>
+        </div>
+      </section>
+
+      <!-- COMPARE ALL 10 GRID MODE -->
+      <section class="compare-grid" id="compareGrid" aria-label="Compare all 10 themes"></section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Copied theme specification to clipboard!</div>
+
+  <script>
+    // =========================================================
+    // 10 CURATED THEMES
+    // =========================================================
+    const THEMES = [
+      {
+        id: 'clinical-porcelain',
+        key: '1',
+        name: 'Clinical Porcelain',
+        tag: 'Light · Biotech',
+        fontsLabel: 'Plus Jakarta Sans + Inter',
+        vars: {
+          '--bg-canvas': '#F8FAFC',
+          '--bg-surface': '#FFFFFF',
+          '--bg-elevated': '#F1F5F9',
+          '--border-subtle': '#CBD5E1',
+          '--text-primary': '#0F172A',
+          '--text-secondary': '#475569',
+          '--accent-primary': '#0F4C5C',
+          '--accent-secondary': '#C87D2F',
+          '--accent-danger': '#BE123C',
+          '--accent-success': '#047857',
+          '--font-display': "'Plus Jakarta Sans', system-ui, sans-serif",
+          '--font-body': "'Inter', system-ui, sans-serif",
+          '--font-mono': "'JetBrains Mono', monospace",
+          '--bg-pattern': 'radial-gradient(circle at 85% 15%, rgba(15, 76, 92, 0.05) 0%, transparent 55%)',
+          '--bg-pattern-size': 'auto',
+          '--surface-backdrop': 'none',
+          '--card-shadow': '0 4px 20px -4px rgba(15, 23, 42, 0.06)',
+          '--danger-soft': 'rgba(190, 18, 60, 0.07)'
+        }
+      },
+      {
+        id: 'nature-editorial',
+        key: '2',
+        name: 'Nature Editorial',
+        tag: 'Light · Academic Journal',
+        fontsLabel: 'Newsreader + Inter',
+        vars: {
+          '--bg-canvas': '#FAF8F5',
+          '--bg-surface': '#FFFDF9',
+          '--bg-elevated': '#F3EFE8',
+          '--border-subtle': '#E2DBD0',
+          '--text-primary': '#1C1917',
+          '--text-secondary': '#57534E',
+          '--accent-primary': '#1E3A3A',
+          '--accent-secondary': '#B84A39',
+          '--accent-danger': '#9F1D22',
+          '--accent-success': '#2D6A4F',
+          '--font-display': "'Newsreader', Georgia, serif",
+          '--font-body': "'Inter', system-ui, sans-serif",
+          '--font-mono': "'JetBrains Mono', monospace",
+          '--bg-pattern': 'linear-gradient(180deg, rgba(30, 58, 58, 0.035) 0%, transparent 28%)',
+          '--bg-pattern-size': 'auto',
+          '--surface-backdrop': 'none',
+          '--card-shadow': '0 2px 14px -2px rgba(28, 25, 23, 0.05)',
+          '--danger-soft': 'rgba(184, 74, 57, 0.08)'
+        }
+      },
+      {
+        id: 'swiss-lab-grid',
+        key: '3',
+        name: 'Swiss Lab Grid',
+        tag: 'Light · Architectural',
+        fontsLabel: 'Space Grotesk + Inter',
+        vars: {
+          '--bg-canvas': '#FFFFFF',
+          '--bg-surface': '#FFFFFF',
+          '--bg-elevated': '#F4F4F5',
+          '--border-subtle': '#D4D4D8',
+          '--text-primary': '#09090B',
+          '--text-secondary': '#52525B',
+          '--accent-primary': '#1D4ED8',
+          '--accent-secondary': '#0369A1',
+          '--accent-danger': '#DC2626',
+          '--accent-success': '#15803D',
+          '--font-display': "'Space Grotesk', system-ui, sans-serif",
+          '--font-body': "'Inter', system-ui, sans-serif",
+          '--font-mono': "'JetBrains Mono', monospace",
+          '--bg-pattern': 'radial-gradient(#CBD5E1 1px, transparent 1px)',
+          '--bg-pattern-size': '20px 20px',
+          '--surface-backdrop': 'none',
+          '--card-shadow': '0 1px 0 rgba(9, 9, 11, 0.06)',
+          '--danger-soft': 'rgba(220, 38, 38, 0.06)'
+        }
+      },
+      {
+        id: 'botanical-bio-mint',
+        key: '4',
+        name: 'Botanical Bio-Mint',
+        tag: 'Light · Organic Life Sciences',
+        fontsLabel: 'Plus Jakarta Sans + Inter',
+        vars: {
+          '--bg-canvas': '#F3F8F5',
+          '--bg-surface': '#FFFFFF',
+          '--bg-elevated': '#E6F2EC',
+          '--border-subtle': '#C6DFD1',
+          '--text-primary': '#062C22',
+          '--text-secondary': '#375A4E',
+          '--accent-primary': '#065F46',
+          '--accent-secondary': '#B45309',
+          '--accent-danger': '#BE123C',
+          '--accent-success': '#047857',
+          '--font-display': "'Plus Jakarta Sans', system-ui, sans-serif",
+          '--font-body': "'Inter', system-ui, sans-serif",
+          '--font-mono': "'JetBrains Mono', monospace",
+          '--bg-pattern': 'radial-gradient(ellipse at 15% 85%, rgba(6, 95, 70, 0.06) 0%, transparent 60%)',
+          '--bg-pattern-size': 'auto',
+          '--surface-backdrop': 'none',
+          '--card-shadow': '0 4px 18px -4px rgba(6, 95, 70, 0.08)',
+          '--danger-soft': 'rgba(190, 18, 60, 0.07)'
+        }
+      },
+      {
+        id: 'nordic-graphene',
+        key: '5',
+        name: 'Nordic Graphene',
+        tag: 'Light · Cool Minimalist',
+        fontsLabel: 'Space Grotesk + Inter',
+        vars: {
+          '--bg-canvas': '#F1F5F9',
+          '--bg-surface': '#FFFFFF',
+          '--bg-elevated': '#E2E8F0',
+          '--border-subtle': '#CBD5E1',
+          '--text-primary': '#0F172A',
+          '--text-secondary': '#475569',
+          '--accent-primary': '#0284C7',
+          '--accent-secondary': '#334155',
+          '--accent-danger': '#E11D48',
+          '--accent-success': '#059669',
+          '--font-display': "'Space Grotesk', system-ui, sans-serif",
+          '--font-body': "'Inter', system-ui, sans-serif",
+          '--font-mono': "'JetBrains Mono', monospace",
+          '--bg-pattern': 'linear-gradient(135deg, rgba(2, 132, 199, 0.04) 0%, transparent 50%)',
+          '--bg-pattern-size': 'auto',
+          '--surface-backdrop': 'none',
+          '--card-shadow': '0 6px 22px -6px rgba(15, 23, 42, 0.08)',
+          '--danger-soft': 'rgba(225, 29, 72, 0.07)'
+        }
+      },
+      {
+        id: 'luminous-silica',
+        key: '6',
+        name: 'Luminous Silica',
+        tag: 'Light · Modern Quantum',
+        fontsLabel: 'Plus Jakarta Sans + Inter',
+        vars: {
+          '--bg-canvas': '#FAFAFD',
+          '--bg-surface': 'rgba(255, 255, 255, 0.84)',
+          '--bg-elevated': '#EEF2FF',
+          '--border-subtle': '#DDD6FE',
+          '--text-primary': '#1E1B4B',
+          '--text-secondary': '#4B5563',
+          '--accent-primary': '#4338CA',
+          '--accent-secondary': '#0D9488',
+          '--accent-danger': '#D97706',
+          '--accent-success': '#0D9488',
+          '--font-display': "'Plus Jakarta Sans', system-ui, sans-serif",
+          '--font-body': "'Inter', system-ui, sans-serif",
+          '--font-mono': "'JetBrains Mono', monospace",
+          '--bg-pattern': 'radial-gradient(circle at 80% 20%, rgba(67, 56, 202, 0.065), transparent 45%), radial-gradient(circle at 15% 80%, rgba(13, 148, 136, 0.06), transparent 45%)',
+          '--bg-pattern-size': 'auto',
+          '--surface-backdrop': 'blur(10px)',
+          '--card-shadow': '0 6px 24px -6px rgba(67, 56, 202, 0.09)',
+          '--danger-soft': 'rgba(217, 119, 6, 0.09)'
+        }
+      },
+      {
+        id: 'warm-sandstone',
+        key: '7',
+        name: 'Warm Sandstone',
+        tag: 'Light · Human-Centric MedTech',
+        fontsLabel: 'Newsreader + Inter',
+        vars: {
+          '--bg-canvas': '#F6F2EB',
+          '--bg-surface': '#FCFBF8',
+          '--bg-elevated': '#ECE5D8',
+          '--border-subtle': '#DDD4C4',
+          '--text-primary': '#1E293B',
+          '--text-secondary': '#475569',
+          '--accent-primary': '#C2410C',
+          '--accent-secondary': '#3F6212',
+          '--accent-danger': '#9F1239',
+          '--accent-success': '#3F6212',
+          '--font-display': "'Newsreader', Georgia, serif",
+          '--font-body': "'Inter', system-ui, sans-serif",
+          '--font-mono': "'JetBrains Mono', monospace",
+          '--bg-pattern': 'radial-gradient(circle at 85% 85%, rgba(194, 65, 12, 0.055), transparent 55%)',
+          '--bg-pattern-size': 'auto',
+          '--surface-backdrop': 'none',
+          '--card-shadow': '0 4px 16px -4px rgba(30, 41, 59, 0.06)',
+          '--danger-soft': 'rgba(159, 18, 57, 0.07)'
+        }
+      },
+      {
+        id: 'arctic-cyanotype',
+        key: '8',
+        name: 'Arctic Cyanotype',
+        tag: 'Light · High-Precision Lab',
+        fontsLabel: 'Space Grotesk + Inter',
+        vars: {
+          '--bg-canvas': '#F0F7FF',
+          '--bg-surface': '#FFFFFF',
+          '--bg-elevated': '#E0EEFF',
+          '--border-subtle': '#BFDBFE',
+          '--text-primary': '#0C2D48',
+          '--text-secondary': '#335C7D',
+          '--accent-primary': '#0891B2',
+          '--accent-secondary': '#C25E00',
+          '--accent-danger': '#BE123C',
+          '--accent-success': '#047857',
+          '--font-display': "'Space Grotesk', system-ui, sans-serif",
+          '--font-body': "'Inter', system-ui, sans-serif",
+          '--font-mono': "'JetBrains Mono', monospace",
+          '--bg-pattern': 'linear-gradient(to right, rgba(12, 45, 72, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(12, 45, 72, 0.035) 1px, transparent 1px)',
+          '--bg-pattern-size': '28px 28px',
+          '--surface-backdrop': 'none',
+          '--card-shadow': '0 4px 18px -4px rgba(12, 45, 72, 0.07)',
+          '--danger-soft': 'rgba(190, 18, 60, 0.07)'
+        }
+      },
+      {
+        id: 'keynote-mono-gold',
+        key: '9',
+        name: 'Keynote Mono + AuNP Gold',
+        tag: 'Light · Ultra-Minimal Apple Style',
+        fontsLabel: 'Inter + JetBrains Mono',
+        vars: {
+          '--bg-canvas': '#FAFAFA',
+          '--bg-surface': '#FFFFFF',
+          '--bg-elevated': '#F4F4F5',
+          '--border-subtle': '#E4E4E7',
+          '--text-primary': '#111827',
+          '--text-secondary': '#52525B',
+          '--accent-primary': '#B45309',
+          '--accent-secondary': '#111827',
+          '--accent-danger': '#B91C1C',
+          '--accent-success': '#15803D',
+          '--font-display': "'Inter', system-ui, sans-serif",
+          '--font-body': "'Inter', system-ui, sans-serif",
+          '--font-mono': "'JetBrains Mono', monospace",
+          '--bg-pattern': 'radial-gradient(circle at 50% 0%, rgba(180, 83, 9, 0.045), transparent 60%)',
+          '--bg-pattern-size': 'auto',
+          '--surface-backdrop': 'none',
+          '--card-shadow': '0 2px 16px -4px rgba(17, 24, 39, 0.05)',
+          '--danger-soft': 'rgba(185, 28, 28, 0.06)'
+        }
+      },
+      {
+        id: 'obsidian-biotech',
+        key: '0',
+        name: 'Obsidian Bio-Tech',
+        tag: 'Dark · Benchmark Control',
+        fontsLabel: 'Space Grotesk + Inter',
+        vars: {
+          '--bg-canvas': '#070B14',
+          '--bg-surface': 'rgba(15, 23, 42, 0.85)',
+          '--bg-elevated': '#1E293B',
+          '--border-subtle': 'rgba(148, 163, 184, 0.22)',
+          '--text-primary': '#F8FAFC',
+          '--text-secondary': '#94A3B8',
+          '--accent-primary': '#22D3EE',
+          '--accent-secondary': '#F59E0B',
+          '--accent-danger': '#F43F5E',
+          '--accent-success': '#10B981',
+          '--font-display': "'Space Grotesk', system-ui, sans-serif",
+          '--font-body': "'Inter', system-ui, sans-serif",
+          '--font-mono': "'JetBrains Mono', monospace",
+          '--bg-pattern': 'radial-gradient(circle at 80% 15%, rgba(34, 211, 238, 0.09), transparent 45%), radial-gradient(circle at 15% 85%, rgba(245, 158, 11, 0.06), transparent 45%)',
+          '--bg-pattern-size': 'auto',
+          '--surface-backdrop': 'blur(12px)',
+          '--card-shadow': '0 10px 30px -8px rgba(0, 0, 0, 0.65)',
+          '--danger-soft': 'rgba(244, 63, 94, 0.12)'
+        }
+      }
+    ];
+
+    // =========================================================
+    // STATE
+    // =========================================================
+    let activeThemeIndex = 0;
+    let activeSlideIndex = 0;
+    let isCompareMode = false;
+    let isAggregated = false;
+
+    const rootEl = document.documentElement;
+    const themeListEl = document.getElementById('themeList');
+    const compareGridEl = document.getElementById('compareGrid');
+    const stageWrapperEl = document.getElementById('stageWrapper');
+    const compareBtnEl = document.getElementById('compareBtn');
+    const copySpecBtnEl = document.getElementById('copySpecBtn');
+    const activeThemeMetaEl = document.getElementById('activeThemeMeta');
+    const slideThemeFooterEl = document.getElementById('slideThemeFooter');
+    const slideCounterEl = document.getElementById('slideCounter');
+    const toastEl = document.getElementById('toast');
+
+    // =========================================================
+    // THEME APPLICATION & RENDERING
+    // =========================================================
+    function applyTheme(index) {
+      activeThemeIndex = index;
+      const theme = THEMES[index];
+
+      Object.entries(theme.vars).forEach(([prop, val]) => {
+        rootEl.style.setProperty(prop, val);
+      });
+
+      activeThemeMetaEl.textContent = `${index + 1}. ${theme.name} · ${theme.fontsLabel}`;
+      slideThemeFooterEl.textContent = `Theme: ${theme.name} (${theme.tag})`;
+
+      // Update sidebar active state
+      document.querySelectorAll('.theme-item').forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+      });
+
+      // Update compare grid selection highlight
+      document.querySelectorAll('.mini-card').forEach((card, i) => {
+        card.classList.toggle('selected', i === index);
+      });
+    }
+
+    function renderSidebar() {
+      themeListEl.innerHTML = THEMES.map((t, idx) => `
+        <button class="theme-item ${idx === activeThemeIndex ? 'active' : ''}" data-theme-idx="${idx}">
+          <div class="theme-item-left">
+            <span class="theme-item-name">${t.name}</span>
+            <span class="theme-item-tag">${t.tag}</span>
+          </div>
+          <div class="theme-item-right">
+            <span class="swatches">
+              <span class="swatch-dot" style="background:${t.vars['--bg-canvas']}"></span>
+              <span class="swatch-dot" style="background:${t.vars['--text-primary']}"></span>
+              <span class="swatch-dot" style="background:${t.vars['--accent-primary']}"></span>
+              <span class="swatch-dot" style="background:${t.vars['--accent-secondary']}"></span>
+            </span>
+            <span class="kbd">${t.key}</span>
+          </div>
+        </button>
+      `).join('');
+
+      themeListEl.querySelectorAll('.theme-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.themeIdx);
+          applyTheme(idx);
+          if (isCompareMode) toggleCompareMode(false);
+        });
+      });
+    }
+
+    function renderCompareGrid() {
+      compareGridEl.innerHTML = THEMES.map((t, idx) => `
+        <button
+          class="mini-card ${idx === activeThemeIndex ? 'selected' : ''}"
+          data-compare-idx="${idx}"
+          style="
+            background-color: ${t.vars['--bg-canvas']};
+            background-image: ${t.vars['--bg-pattern']};
+            background-size: ${t.vars['--bg-pattern-size']};
+            color: ${t.vars['--text-primary']};
+            border: 1px solid ${t.vars['--border-subtle']};
+            font-family: ${t.vars['--font-body']};
+          "
+        >
+          <div>
+            <div class="mini-card-top">
+              <span class="mini-key" style="background:${t.vars['--bg-elevated']}; color:${t.vars['--accent-primary']}; border: 1px solid ${t.vars['--border-subtle']};">
+                KEY ${t.key}
+              </span>
+              <span class="mini-tag" style="color:${t.vars['--text-secondary']};">${t.tag}</span>
+            </div>
+            <div class="mini-title" style="font-family:${t.vars['--font-display']}; margin-top: 8px;">
+              ${t.name}
+            </div>
+            <div class="mini-sub" style="color:${t.vars['--text-secondary']}; margin-top: 3px;">
+              ${t.fontsLabel}
+            </div>
+          </div>
+
+          <div
+            class="mini-preview-box"
+            style="
+              background:${t.vars['--bg-surface']};
+              border: 1px solid ${t.vars['--border-subtle']};
+              color:${t.vars['--accent-primary']};
+            "
+          >
+            <span>10⁻¹⁵ M LoD</span>
+            <span class="mini-swatches">
+              <span style="background:${t.vars['--accent-primary']}"></span>
+              <span style="background:${t.vars['--accent-secondary']}"></span>
+              <span style="background:${t.vars['--accent-danger']}"></span>
+            </span>
+          </div>
+        </button>
+      `).join('');
+
+      compareGridEl.querySelectorAll('.mini-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const idx = Number(card.dataset.compareIdx);
+          applyTheme(idx);
+          toggleCompareMode(false);
+        });
+      });
+    }
+
+    // =========================================================
+    // SLIDE NAVIGATION & COMPARE MODE
+    // =========================================================
+    function setSlide(index) {
+      activeSlideIndex = (index + 3) % 3;
+      document.querySelectorAll('.slide-tab').forEach((tab, i) => {
+        tab.classList.toggle('active', i === activeSlideIndex);
+      });
+      document.querySelectorAll('.slide-body').forEach((panel, i) => {
+        panel.classList.toggle('active', i === activeSlideIndex);
+      });
+      slideCounterEl.textContent = `SLIDE 0${activeSlideIndex + 1} / 03`;
+    }
+
+    function toggleCompareMode(forceState) {
+      isCompareMode = typeof forceState === 'boolean' ? forceState : !isCompareMode;
+      stageWrapperEl.classList.toggle('compare-mode', isCompareMode);
+      compareBtnEl.classList.toggle('active', isCompareMode);
+      compareBtnEl.textContent = isCompareMode ? 'Back to 16:9 Stage' : 'Compare All 10';
+    }
+
+    document.querySelectorAll('.slide-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        setSlide(Number(tab.dataset.slide));
+        if (isCompareMode) toggleCompareMode(false);
+      });
+    });
+
+    compareBtnEl.addEventListener('click', () => toggleCompareMode());
+
+    // =========================================================
+    // COPY SELECTED THEME SPEC
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    copySpecBtnEl.addEventListener('click', async () => {
+      const t = THEMES[activeThemeIndex];
+      const exportKeys = [
+        '--bg-canvas',
+        '--bg-surface',
+        '--bg-elevated',
+        '--border-subtle',
+        '--text-primary',
+        '--text-secondary',
+        '--accent-primary',
+        '--accent-secondary',
+        '--accent-danger',
+        '--accent-success',
+        '--font-display',
+        '--font-body',
+        '--font-mono',
+        '--bg-pattern'
+      ];
+
+      const lines = exportKeys.map((k) => `  ${k}: ${t.vars[k]};`).join('\n');
+      const specText = `/* Theme: ${t.name} (${t.tag}) */\n/* Fonts: ${t.fontsLabel} */\n:root {\n${lines}\n}`;
+
+      try {
+        await navigator.clipboard.writeText(specText);
+        showToast(`Copied "${t.name}" CSS spec!`);
+      } catch {
+        // Fallback textarea copy
+        const ta = document.createElement('textarea');
+        ta.value = specText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`Copied "${t.name}" CSS spec!`);
+      }
+    });
+
+    // =========================================================
+    // KEYBOARD SHORTCUTS (1-0 Themes, Left/Right Slides)
+    // =========================================================
+    window.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      // Keys 1-9 and 0
+      if (e.key >= '1' && e.key <= '9') {
+        applyTheme(Number(e.key) - 1);
+        return;
+      }
+      if (e.key === '0') {
+        applyTheme(9);
+        return;
+      }
+
+      // Slide switching with Left / Right arrows (skip if range slider is focused)
+      if (document.activeElement && document.activeElement.type === 'range') return;
+      if (e.key === 'ArrowRight') {
+        setSlide(activeSlideIndex + 1);
+      } else if (e.key === 'ArrowLeft') {
+        setSlide(activeSlideIndex - 1);
+      }
+    });
+
+    // =========================================================
+    // SLIDE B INTERACTIVE SIMULATIONS
+    // =========================================================
+    // 1. AuNP LSPR Assay Toggle
+    const lsprToggleBtn = document.getElementById('lsprToggleBtn');
+    const lsprStage = document.getElementById('lsprStage');
+    const vialLiquid = document.getElementById('vialLiquid');
+    const spectrumCurve = document.getElementById('spectrumCurve');
+    const lsprPeakBadge = document.getElementById('lsprPeakBadge');
+    const lsprReadout = document.getElementById('lsprReadout');
+    const aunpStateLabel = document.getElementById('aunpStateLabel');
+    const aunpParticles = document.querySelectorAll('.aunp-particle');
+
+    lsprToggleBtn.addEventListener('click', () => {
+      isAggregated = !isAggregated;
+      lsprStage.classList.toggle('lspr-aggregated', isAggregated);
+
+      aunpParticles.forEach((p) => {
+        const tx = isAggregated ? p.dataset.ax : p.dataset.dx;
+        const ty = isAggregated ? p.dataset.ay : p.dataset.dy;
+        p.style.transform = `translate(${tx}px, ${ty}px)`;
+      });
+
+      if (isAggregated) {
+        vialLiquid.setAttribute('fill', '#4338ca');
+        spectrumCurve.setAttribute('d', 'M 28 120 C 70 112, 114 48, 146 42 C 176 37, 192 108, 206 118');
+        spectrumCurve.setAttribute('stroke', '#4338ca');
+        lsprPeakBadge.textContent = 'λ_max = 615 nm';
+        lsprReadout.innerHTML = 'State: <strong>Blue-Purple (Aggregated)</strong>';
+        aunpStateLabel.textContent = 'AGGREGATED';
+        lsprToggleBtn.textContent = 'Reset Dispersed State';
+        lsprToggleBtn.classList.add('is-reset');
+      } else {
+        vialLiquid.setAttribute('fill', '#be123c');
+        spectrumCurve.setAttribute('d', 'M 28 120 C 52 118, 70 30, 88 28 C 106 26, 122 116, 204 121');
+        spectrumCurve.setAttribute('stroke', '#be123c');
+        lsprPeakBadge.textContent = 'λ_max = 520 nm';
+        lsprReadout.innerHTML = 'State: <strong>Ruby Red (Monodisperse)</strong>';
+        aunpStateLabel.textContent = 'DISPERSED';
+        lsprToggleBtn.textContent = '+ Add Target Analyte';
+        lsprToggleBtn.classList.remove('is-reset');
+      }
+    });
+
+    // 2. Quantum Dot Size Tuner (2.0 nm -> 10.0 nm)
+    const qdSlider = document.getElementById('qdSlider');
+    const qdSizeBadge = document.getElementById('qdSizeBadge');
+    const qdCore = document.getElementById('qdCore');
+    const qdShell = document.getElementById('qdShell');
+    const qdAura = document.getElementById('qdAura');
+    const qdGlowInner = document.getElementById('qdGlowInner');
+    const qdGlowMid = document.getElementById('qdGlowMid');
+    const qdLambdaVal = document.getElementById('qdLambdaVal');
+    const qdBandgapVal = document.getElementById('qdBandgapVal');
+    const qdColorName = document.getElementById('qdColorName');
+
+    function updateQuantumDot(sizeNm) {
+      const t = (sizeNm - 2.0) / 8.0; // 0.0 to 1.0
+      const lambda = Math.round(450 + t * 210); // 450 nm (blue) -> 660 nm (red)
+      const bandgap = (1240 / lambda).toFixed(2); // eV = hc / lambda
+
+      // Hue from 225 (blue) -> 135 (green) -> 48 (yellow-amber) -> 2 (red)
+      const hue = Math.round(225 - t * 223);
+      const color = `hsl(${hue}, 88%, 52%)`;
+
+      let bandName = 'Deep Blue';
+      if (lambda >= 490 && lambda < 520) bandName = 'Cyan-Teal';
+      else if (lambda >= 520 && lambda < 565) bandName = 'Emerald Green';
+      else if (lambda >= 565 && lambda < 595) bandName = 'Amber Yellow';
+      else if (lambda >= 595 && lambda < 625) bandName = 'Plasmon Orange';
+      else if (lambda >= 625) bandName = 'Crimson Red';
+
+      const coreRadius = 11 + t * 26; // 11px -> 37px
+      const shellRadius = coreRadius + 7;
+      const auraRadius = coreRadius + 34;
+
+      qdSizeBadge.textContent = `${sizeNm.toFixed(1)} nm`;
+      qdCore.setAttribute('r', coreRadius.toFixed(1));
+      qdCore.setAttribute('fill', color);
+      qdShell.setAttribute('r', shellRadius.toFixed(1));
+      qdAura.setAttribute('r', auraRadius.toFixed(1));
+      qdGlowInner.setAttribute('stop-color', color);
+      qdGlowMid.setAttribute('stop-color', color);
+
+      qdLambdaVal.textContent = `${lambda} nm`;
+      qdBandgapVal.textContent = `${bandgap} eV`;
+      qdColorName.textContent = bandName;
+    }
+
+    qdSlider.addEventListener('input', (e) => {
+      updateQuantumDot(parseFloat(e.target.value));
+    });
+
+    // =========================================================
+    // INIT
+    // =========================================================
+    renderSidebar();
+    renderCompareGrid();
+    applyTheme(0);
+    updateQuantumDot(4.2);
+  </script>
+</body>
+</html>
