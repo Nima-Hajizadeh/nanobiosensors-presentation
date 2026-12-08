@@ -110,7 +110,7 @@ export default function PiezoelectricSimulator() {
   const currentCfg = MASS_STEPS[massStep];
 
   return (
-    <GlassCard className="flex h-full min-h-0 flex-col justify-between gap-2 p-4">
+    <GlassCard className="flex flex-col justify-between gap-2 p-4 lg:h-full lg:min-h-0">
       {/* Compact Header Pill + Sauerbrey Formula */}
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
         <span

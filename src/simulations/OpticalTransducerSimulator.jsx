@@ -39,7 +39,7 @@ export default function OpticalTransducerSimulator() {
   const [sersActive, setSersActive] = useState(false);
 
   return (
-    <GlassCard className="flex h-full min-h-0 flex-col justify-between gap-2 p-4">
+    <GlassCard className="flex flex-col justify-between gap-2 p-4 lg:h-full lg:min-h-0">
       {/* Top 2-Tab Segmented Switcher */}
       <div
         className="grid shrink-0 grid-cols-2 gap-1 rounded-xl p-1"

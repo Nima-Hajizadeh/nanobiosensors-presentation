@@ -107,7 +107,7 @@ export default function Slide21_ReferencesQA() {
       variants={staggerContainer}
       initial="hidden"
       animate="visible"
-      className="flex h-full min-h-0 w-full flex-col gap-2.5"
+      className="flex w-full flex-col gap-3 lg:h-full lg:min-h-0 lg:gap-2.5"
     >
       {/* Compact Slide Header */}
       <motion.div variants={fadeUpItem} className="shrink-0">
@@ -191,7 +191,7 @@ export default function Slide21_ReferencesQA() {
                       >
                         [{ref.year}]
                       </span>
-                      <p className="truncate text-[11.5px] leading-tight" style={{ color: 'var(--text-secondary)' }}>
+                      <p className="line-clamp-2 text-[11.5px] leading-tight sm:truncate" style={{ color: 'var(--text-secondary)' }}>
                         <strong className="font-semibold" style={{ color: 'var(--text-primary)' }}>
                           {ref.authors}
                         </strong>{' '}
@@ -287,7 +287,7 @@ export default function Slide21_ReferencesQA() {
             >
               <div>Presenters: Nima Hajizadeh · Elena Saeidi · Saba Dezfulian</div>
               <div className="mt-0.5 text-[10.5px] font-medium" style={{ color: 'var(--text-secondary)' }}>
-                Instructor: Prof. Mohammad Doroudian
+                Instructor: Dr. Mohammad Doroudian
               </div>
             </div>
           </GlassCard>
@@ -303,7 +303,7 @@ export default function Slide21_ReferencesQA() {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2" onKeyDown={stopArrowAndSpace}>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" onKeyDown={stopArrowAndSpace}>
               {QUICK_JUMPS.map((item) => (
                 <button
                   key={item.slideId}

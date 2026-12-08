@@ -64,7 +64,7 @@ export default function QuantumDotSimulator() {
   const qd = computeQdPhysics(sizeNm);
 
   return (
-    <GlassCard className="flex h-full min-h-0 flex-col justify-between gap-2.5 p-4">
+    <GlassCard className="flex flex-col justify-between gap-2.5 p-4 lg:h-full lg:min-h-0">
       {/* Top Segmented Mode Switcher */}
       <div
         className="grid shrink-0 grid-cols-2 gap-1 rounded-xl p-1"
@@ -143,7 +143,7 @@ export default function QuantumDotSimulator() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-4 gap-1.5">
+              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
                 {SIZE_PRESETS.map((preset) => {
                   const isMatch = Math.abs(sizeNm - preset.size) < 0.08;
                   return (
@@ -171,7 +171,7 @@ export default function QuantumDotSimulator() {
             </div>
 
             {/* Live Physics Stage: 55% Nanocrystal SVG + 45% Bandgap Diagram */}
-            <div className="grid min-h-0 flex-1 grid-cols-[55fr_45fr] gap-2.5">
+            <div className="grid flex-1 grid-cols-1 gap-2.5 sm:grid-cols-[55fr_45fr] lg:min-h-0">
               {/* Left: Core/Shell Nanocrystal */}
               <div
                 className="flex min-h-0 flex-col items-center justify-between rounded-xl p-2"

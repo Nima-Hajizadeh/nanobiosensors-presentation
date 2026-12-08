@@ -9,6 +9,7 @@ export default function ImageHUD({
   badge = 'SEM · 200 nm',
   caption = 'Hardware / Micrograph Viewport',
   aspectRatio = '16 / 10',
+  fillHeight = false,
   className = '',
 }) {
   const [imgError, setImgError] = useState(false);
@@ -55,9 +56,11 @@ export default function ImageHUD({
         }}
       >
         <div
-          className="group relative w-full overflow-hidden rounded-xl"
+          className={`group relative w-full overflow-hidden rounded-xl ${
+            fillHeight ? 'aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-[120px]' : ''
+          }`}
           style={{
-            aspectRatio,
+            aspectRatio: fillHeight ? undefined : aspectRatio,
             backgroundColor: 'var(--bg-elevated)',
             border: '1px solid var(--border-subtle)',
           }}

@@ -2,7 +2,8 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
 const RECEPTOR_ANGLES = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
-const DOCK_ANGLE_DEG = -45; // Top-right receptor target angle
+const DOCK_ANGLE_DEG = 60; // Top-right Y-antibody angle (clockwise from 12 o'clock)
+const DOCK_RADIUS = 96.5; // Exact pocket center tangent inside Y-antibody arms
 
 const FLOATING_TARGETS = [
   { id: 't1', x: 356, y: 108, dx: -10, dy: 8, dur: 5.2, r: 6.5, isPrimary: true },
@@ -67,10 +68,10 @@ export default function NanoCoreHero() {
     mouseY.set(0);
   };
 
-  // Exact docked coordinates nestled flush inside the Y-antibody V-cleft (r = 94 at -45 deg)
+  // Exact docked coordinates nestled flush inside the Y-antibody V-cleft rotated CW from 12 o'clock
   const rad = (DOCK_ANGLE_DEG * Math.PI) / 180;
-  const dockTargetX = 230 + Math.cos(rad) * 94;
-  const dockTargetY = 230 + Math.sin(rad) * 94;
+  const dockTargetX = 230 + Math.sin(rad) * DOCK_RADIUS;
+  const dockTargetY = 230 - Math.cos(rad) * DOCK_RADIUS;
 
   return (
     <div
@@ -209,7 +210,7 @@ export default function NanoCoreHero() {
             <g>
               {RECEPTOR_ANGLES.map((angle, idx) => {
                 const isAptamer = idx % 2 === 1;
-                const isDockSite = angle === 315; // 315 deg == -45 deg
+                const isDockSite = angle === DOCK_ANGLE_DEG;
                 return (
                   <g key={angle} transform={`rotate(${angle} 230 230)`}>
                     {isAptamer ? (
@@ -223,17 +224,17 @@ export default function NanoCoreHero() {
                         opacity={isDockSite && isDocked ? 1 : 0.78}
                       />
                     ) : (
-                      /* Minimalist Y-shaped Antibody */
+                      /* Sculpted Y-shaped Antibody whose V-cleft cradles r = 96.5 flush */
                       <g
                         stroke={isDockSite && isDocked ? '#0D9488' : '#4338CA'}
-                        strokeWidth={isDockSite && isDocked ? '2.2' : '1.5'}
+                        strokeWidth={isDockSite && isDocked ? '2.4' : '1.6'}
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         fill="none"
-                        opacity={isDockSite && isDocked ? 1 : 0.75}
+                        opacity={isDockSite && isDocked ? 1 : 0.78}
                       >
                         <line x1="230" y1="164" x2="230" y2="142" />
-                        <path d="M 222 131 L 230 142 L 238 131" />
+                        <path d="M 220 129 L 230 142 L 240 129" />
                       </g>
                     )}
                   </g>
@@ -274,7 +275,7 @@ export default function NanoCoreHero() {
                     initial={{ x: target.x, y: target.y }}
                     animate={
                       isDocked
-                        ? { x: dockTargetX, y: dockTargetY, scale: 1.15 }
+                        ? { x: dockTargetX, y: dockTargetY, scale: 1 }
                         : {
                             x: [target.x, target.x + target.dx, target.x],
                             y: [target.y, target.y + target.dy, target.y],

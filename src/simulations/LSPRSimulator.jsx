@@ -76,7 +76,7 @@ export default function LSPRSimulator() {
   };
 
   return (
-    <GlassCard className="flex h-full min-h-0 flex-col justify-between gap-2.5 p-4">
+    <GlassCard className="flex flex-col justify-between gap-2.5 p-4 lg:h-full lg:min-h-0">
       {/* Top Control Bar */}
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
         <span
@@ -113,7 +113,7 @@ export default function LSPRSimulator() {
       </div>
 
       {/* Middle Stage: 68% Colloidal Suspension Chamber + 32% Glass Cuvette */}
-      <div className="grid min-h-0 flex-1 grid-cols-[68fr_32fr] gap-3">
+      <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-[68fr_32fr] lg:min-h-0">
         {/* Left 68%: Colloidal AuNP Chamber */}
         <div
           className="relative flex min-h-0 flex-col justify-between overflow-hidden rounded-xl p-2.5"

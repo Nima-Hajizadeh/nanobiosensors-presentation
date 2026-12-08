@@ -11,7 +11,7 @@ export default function Slide15_IndustryLeaders1() {
       variants={staggerContainer}
       initial="hidden"
       animate="visible"
-      className="flex h-full min-h-0 w-full flex-col gap-2.5"
+      className="flex w-full flex-col gap-3 lg:h-full lg:min-h-0 lg:gap-2.5"
     >
       {/* Compact Slide Header */}
       <motion.div variants={fadeUpItem} className="shrink-0">
@@ -30,11 +30,11 @@ export default function Slide15_IndustryLeaders1() {
       </motion.div>
 
       {/* Main Symmetrical 2-Column Showcase */}
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-2">
+      <div className="grid flex-1 grid-cols-1 gap-4 lg:min-h-0 lg:grid-cols-2">
         {/* Left Card: Oxford Nanopore */}
-        <motion.div variants={fadeUpItem} className="min-h-0">
-          <GlassCard className="flex h-full min-h-0 flex-col justify-between gap-3 p-4">
-            <div className="flex shrink-0 items-center justify-between gap-2">
+        <motion.div variants={fadeUpItem} className="lg:min-h-0">
+          <GlassCard className="flex flex-col justify-between gap-3 p-4 lg:h-full lg:min-h-0">
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
               <h3 className="font-display text-xl font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>
                 Oxford Nanopore
               </h3>
@@ -50,17 +50,15 @@ export default function Slide15_IndustryLeaders1() {
               </span>
             </div>
 
-            <div className="grid min-h-0 flex-1 grid-cols-[48fr_52fr] items-stretch gap-3">
-              <div className="flex min-h-0 items-center justify-center">
-                <ImageHUD
-                  src="/assets/images/oxford_minion.jpg"
-                  alt="Oxford Nanopore MinION USB-sized DNA sequencer hardware"
-                  badge="HARDWARE · MINION"
-                  caption="USB-sized real-time sequencer"
-                  aspectRatio="4 / 4.4"
-                  className="w-full"
-                />
-              </div>
+            <div className="grid flex-1 grid-cols-1 items-stretch gap-3 sm:grid-cols-[48fr_52fr] lg:min-h-0">
+              <ImageHUD
+                src="/assets/images/oxford_minion.jpg"
+                alt="Oxford Nanopore MinION USB-sized DNA sequencer hardware"
+                badge="HARDWARE · MINION"
+                caption="USB-sized real-time sequencer"
+                fillHeight
+                className="h-full min-h-0 w-full"
+              />
               <NanoporeMiniVisual />
             </div>
 
@@ -85,9 +83,9 @@ export default function Slide15_IndustryLeaders1() {
         </motion.div>
 
         {/* Right Card: Paragraf (UK) */}
-        <motion.div variants={fadeUpItem} className="min-h-0">
-          <GlassCard className="flex h-full min-h-0 flex-col justify-between gap-3 p-4">
-            <div className="flex shrink-0 items-center justify-between gap-2">
+        <motion.div variants={fadeUpItem} className="lg:min-h-0">
+          <GlassCard className="flex flex-col justify-between gap-3 p-4 lg:h-full lg:min-h-0">
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
               <h3 className="font-display text-xl font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>
                 Paragraf (UK)
               </h3>
@@ -103,17 +101,15 @@ export default function Slide15_IndustryLeaders1() {
               </span>
             </div>
 
-            <div className="grid min-h-0 flex-1 grid-cols-[48fr_52fr] items-stretch gap-3">
-              <div className="flex min-h-0 items-center justify-center">
-                <ImageHUD
-                  src="/assets/images/paragraf_wafer.jpg"
-                  alt="Wafer-scale patterned semiconductor graphene BioFET substrate"
-                  badge="HARDWARE · WAFER"
-                  caption="Wafer-scale BioFET substrate"
-                  aspectRatio="4 / 4.4"
-                  className="w-full"
-                />
-              </div>
+            <div className="grid flex-1 grid-cols-1 items-stretch gap-3 sm:grid-cols-[48fr_52fr] lg:min-h-0">
+              <ImageHUD
+                src="/assets/images/paragraf_wafer.jpg"
+                alt="Wafer-scale patterned semiconductor graphene BioFET substrate"
+                badge="HARDWARE · WAFER"
+                caption="Wafer-scale BioFET substrate"
+                fillHeight
+                className="h-full min-h-0 w-full"
+              />
 
               <div
                 className="flex h-full min-h-0 flex-col justify-between gap-2 rounded-2xl p-3"

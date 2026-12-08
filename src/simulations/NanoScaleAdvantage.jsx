@@ -153,7 +153,7 @@ export function SurfaceSubdivisionSimulator() {
   const activeScale = SCALE_MODES.find((m) => m.id === scaleId) || SCALE_MODES[2];
 
   return (
-    <GlassCard className="flex h-full min-h-0 flex-col justify-between gap-2.5 p-4">
+    <GlassCard className="flex flex-col justify-between gap-2.5 p-4 lg:h-full lg:min-h-0">
       {/* Header + Segmented Scale Switcher */}
       <div className="flex shrink-0 flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
@@ -369,7 +369,7 @@ export function LodLogarithmicSpectrum() {
   const activePlatform = LOD_PLATFORMS.find((p) => p.id === selectedId) || LOD_PLATFORMS[4];
 
   return (
-    <GlassCard className="flex h-full min-h-0 flex-col justify-between gap-2.5 p-4">
+    <GlassCard className="flex flex-col justify-between gap-2.5 p-4 lg:h-full lg:min-h-0">
       {/* Header + Clinical Zone Legend */}
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -395,13 +395,13 @@ export function LodLogarithmicSpectrum() {
       {/* Main Chart Body (Aligned label | track | readout columns) */}
       <div className="relative flex min-h-0 flex-1 flex-col justify-between">
         {/* Top Clinical Zone Callout Banner positioned purely above the track */}
-        <div className="grid grid-cols-[204px_1fr_108px] items-end gap-2 pb-1">
+        <div className="grid grid-cols-[106px_1fr_72px] items-end gap-2 pb-1 sm:grid-cols-[204px_1fr_108px]">
           <span className="font-mono-sci text-[10px] font-semibold uppercase" style={{ color: 'var(--text-secondary)' }}>
             Platform
           </span>
           <div className="relative h-5">
             <div
-              className="font-mono-sci absolute top-0 flex items-center justify-center whitespace-nowrap rounded-t-md px-1 text-[9px] font-bold tracking-tight"
+              className="font-mono-sci absolute top-0 flex items-center justify-center whitespace-nowrap rounded-t-md px-0.5 text-[7px] font-bold tracking-tight sm:px-1 sm:text-[9px]"
               style={{
                 left: '60%',
                 width: '32%',
@@ -429,7 +429,7 @@ export function LodLogarithmicSpectrum() {
           {/* Background Clinical Zone Band spanning ONLY the middle track column */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 grid grid-cols-[204px_1fr_108px] gap-2"
+            className="pointer-events-none absolute inset-0 grid grid-cols-[106px_1fr_72px] gap-2 sm:grid-cols-[204px_1fr_108px]"
           >
             <div />
             <div className="relative h-full">
@@ -459,7 +459,7 @@ export function LodLogarithmicSpectrum() {
                   setSelectedId(p.id);
                 }}
                 onMouseEnter={() => setSelectedId(p.id)}
-                className="relative z-10 grid flex-1 cursor-pointer grid-cols-[204px_1fr_108px] items-center gap-2 rounded-lg px-1.5 text-left transition-colors focus:outline-none"
+                className="relative z-10 grid flex-1 cursor-pointer grid-cols-[106px_1fr_72px] items-center gap-2 rounded-lg px-1 text-left transition-colors focus:outline-none sm:grid-cols-[204px_1fr_108px] sm:px-1.5"
                 style={{
                   backgroundColor: isSelected ? 'rgba(238, 242, 255, 0.85)' : 'transparent',
                   border: isSelected ? '1px solid var(--border-subtle)' : '1px solid transparent',
@@ -511,7 +511,7 @@ export function LodLogarithmicSpectrum() {
         </div>
 
         {/* Bottom Log Axis Ticks aligned to exact middle track */}
-        <div className="grid grid-cols-[204px_1fr_108px] gap-2 pt-1.5">
+        <div className="grid grid-cols-[106px_1fr_72px] gap-2 pt-1.5 sm:grid-cols-[204px_1fr_108px]">
           <div />
           <div className="relative h-4">
             {LOG_TICKS.map((t) => (

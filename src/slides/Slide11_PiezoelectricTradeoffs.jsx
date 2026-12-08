@@ -58,7 +58,7 @@ export default function Slide11_PiezoelectricTradeoffs() {
       variants={staggerContainer}
       initial="hidden"
       animate="visible"
-      className="flex h-full w-full flex-col gap-2.5 min-h-0"
+      className="flex w-full flex-col gap-2.5 lg:h-full lg:min-h-0"
     >
       {/* Compact Slide Header */}
       <motion.div variants={fadeUpItem} className="shrink-0">
@@ -82,11 +82,11 @@ export default function Slide11_PiezoelectricTradeoffs() {
           <PiezoelectricSimulator />
         </motion.div>
 
-        <motion.div variants={fadeUpItem} className="min-h-0">
-          <GlassCard className="flex h-full min-h-0 flex-col justify-between gap-3 p-4">
+        <motion.div variants={fadeUpItem} className="lg:min-h-0">
+          <GlassCard className="flex flex-col justify-between gap-3 p-4 lg:h-full lg:min-h-0">
             {/* Use-Case Filter Pills */}
             <div className="flex shrink-0 flex-col gap-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
                 <span className="font-display text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
                   Master Transducer Comparison Matrix
                 </span>
@@ -123,8 +123,52 @@ export default function Slide11_PiezoelectricTradeoffs() {
               </div>
             </div>
 
-            {/* 3-Row Comparison Table */}
-            <div className="flex min-h-0 flex-1 flex-col">
+            {/* 3-Row Comparison Table (Stacked Cards on Mobile · Grid Table on sm+) */}
+            <div className="flex flex-col gap-2 sm:hidden">
+              {TRANSDUCER_ROWS.map((row) => {
+                const isHighlighted = activeFilter === row.id;
+                const isDimmed = activeFilter !== 'all' && !isHighlighted;
+                return (
+                  <button
+                    key={row.id}
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveFilter((prev) => (prev === row.id ? 'all' : row.id));
+                    }}
+                    className="flex cursor-pointer flex-col gap-1.5 rounded-xl p-3 text-left transition-all"
+                    style={{
+                      opacity: isDimmed ? 0.45 : 1,
+                      backgroundColor: isHighlighted ? 'var(--bg-elevated)' : 'rgba(255, 255, 255, 0.85)',
+                      border: isHighlighted ? '1.5px solid var(--accent-primary)' : '1px solid var(--border-subtle)',
+                    }}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div>
+                        <span className="font-display text-sm font-bold" style={{ color: isHighlighted ? 'var(--accent-primary)' : 'var(--text-primary)' }}>
+                          {row.name}
+                        </span>
+                        <span className="font-mono-sci ml-1.5 text-[10px]" style={{ color: 'var(--text-secondary)' }}>
+                          ({row.sub})
+                        </span>
+                      </div>
+                      <span className="font-mono-sci text-[11px] font-bold" style={{ color: 'var(--accent-secondary)' }}>
+                        {row.lod}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+                      <span style={{ color: 'var(--text-primary)' }}>Label-Free: {row.labelFree}</span>
+                      <span style={{ color: '#B45309' }}>Blood: {row.turbid}</span>
+                    </div>
+                    <span className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                      {row.portability}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="hidden min-h-0 flex-1 flex-col sm:flex">
               <div
                 className="grid grid-cols-[1.25fr_0.75fr_0.95fr_0.85fr_1.15fr] items-center gap-2 rounded-xl px-3 py-2"
                 style={{ backgroundColor: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)' }}

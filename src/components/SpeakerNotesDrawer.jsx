@@ -118,7 +118,7 @@ export default function SpeakerNotesDrawer({ isOpen, onClose, slide }) {
                   className="font-mono-sci text-[10px] font-semibold uppercase tracking-wider"
                   style={{ color: 'var(--text-secondary)' }}
                 >
-                  40-Min Seminar Timer
+                  Presentation Timer
                 </span>
               </div>
               <span
@@ -320,7 +320,7 @@ export default function SpeakerNotesDrawer({ isOpen, onClose, slide }) {
           </div>
 
           <div
-            className="mt-3 flex shrink-0 items-center justify-between pt-2 text-[11px]"
+            className="mt-3 hidden shrink-0 items-center justify-between pt-2 text-[11px] sm:flex"
             style={{
               color: 'var(--text-secondary)',
               borderTop: '1px solid var(--border-subtle)',

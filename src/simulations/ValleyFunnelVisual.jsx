@@ -59,7 +59,7 @@ export default function ValleyFunnelVisual() {
   };
 
   return (
-    <GlassCard className="flex h-full min-h-0 flex-col justify-between gap-2.5 px-5 py-3.5">
+    <GlassCard className="flex flex-col justify-between gap-2.5 px-4 py-3.5 sm:px-5 lg:h-full lg:min-h-0">
       {/* 4 Interactive Stage Selector Pills */}
       <div className="grid shrink-0 grid-cols-2 gap-2 sm:grid-cols-4" onKeyDown={stopKeys}>
         {STAGES.map((stage) => {

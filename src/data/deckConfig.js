@@ -1,7 +1,7 @@
 export const DECK_META = {
   title: 'Nanobiosensors: From Nanoscale Physics to Clinical Impact',
   presenters: 'Nima Hajizadeh · Elena Saeidi · Saba Dezfulian',
-  instructor: 'Prof. Mohammad Doroudian',
+  instructor: 'Dr. Mohammad Doroudian',
   totalDurationMin: 40,
   totalSlides: 21,
 };

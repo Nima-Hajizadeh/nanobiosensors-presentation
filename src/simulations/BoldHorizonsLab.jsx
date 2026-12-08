@@ -64,7 +64,7 @@ export default function BoldHorizonsLab() {
   const poresOpen = loopPhase === 'release';
 
   return (
-    <GlassCard className="flex h-full min-h-0 flex-col justify-between gap-2 p-4">
+    <GlassCard className="flex flex-col justify-between gap-2 p-4 lg:h-full lg:min-h-0">
       {/* Top 2-Tab Selector */}
       <div
         className="grid shrink-0 grid-cols-2 gap-1.5 rounded-xl p-1"
@@ -167,7 +167,7 @@ export default function BoldHorizonsLab() {
             </div>
 
             {/* 3-Step Visual Progress Track */}
-            <div className="grid shrink-0 grid-cols-3 gap-1.5">
+            <div className="grid shrink-0 grid-cols-1 gap-1.5 sm:grid-cols-3">
               {[
                 { key: 'sense', label: '1. Sense Spike', active: loopPhase === 'sense', done: loopPhase === 'release' || loopPhase === 'closed' },
                 { key: 'release', label: '2. Open Pores & Release', active: loopPhase === 'release', done: loopPhase === 'closed' },

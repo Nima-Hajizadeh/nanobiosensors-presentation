@@ -18,7 +18,7 @@ export default function Slide04_WhyNanoLoD() {
       variants={staggerContainer}
       initial="hidden"
       animate="visible"
-      className="flex h-full w-full flex-col gap-2.5 min-h-0"
+      className="flex w-full flex-col gap-2.5 lg:h-full lg:min-h-0"
     >
       {/* Compact Slide Header */}
       <motion.div variants={fadeUpItem} className="shrink-0">

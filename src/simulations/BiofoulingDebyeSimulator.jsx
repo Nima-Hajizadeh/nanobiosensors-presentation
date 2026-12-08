@@ -47,7 +47,7 @@ export default function BiofoulingDebyeSimulator() {
   };
 
   return (
-    <GlassCard className="flex h-full min-h-0 flex-col justify-between gap-2.5 p-4">
+    <GlassCard className="flex flex-col justify-between gap-2.5 p-4 lg:h-full lg:min-h-0">
       {/* 3 Clean Toggle Controls */}
       <div className="grid shrink-0 grid-cols-1 gap-2 sm:grid-cols-3" onKeyDown={stopKeys}>
         <div

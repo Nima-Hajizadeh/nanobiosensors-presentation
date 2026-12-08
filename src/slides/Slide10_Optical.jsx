@@ -27,7 +27,7 @@ export default function Slide10_Optical() {
       variants={staggerContainer}
       initial="hidden"
       animate="visible"
-      className="flex h-full w-full flex-col gap-2.5 min-h-0"
+      className="flex w-full flex-col gap-3 lg:h-full lg:min-h-0 lg:gap-2.5"
     >
       {/* Compact Slide Header */}
       <motion.div variants={fadeUpItem} className="shrink-0">
@@ -46,57 +46,54 @@ export default function Slide10_Optical() {
       </motion.div>
 
       {/* Main 2-Column Split (41% Left / 59% Right) */}
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-[41fr_59fr]">
+      <div className="grid flex-1 grid-cols-1 gap-4 lg:min-h-0 lg:grid-cols-[41fr_59fr]">
         {/* Left Column */}
         <motion.div
           variants={fadeUpItem}
-          className="flex min-h-0 flex-col justify-between gap-2.5"
+          className="flex flex-col gap-2.5 lg:min-h-0"
         >
-          <div className="flex flex-col gap-2.5">
-            <div className="flex flex-col gap-2">
-              {KEY_POINTS.map((item) => (
-                <GlassCard key={item.lead} className="px-3.5 py-2.5">
-                  <p className="text-xs leading-snug sm:text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-                    <strong className="font-semibold" style={{ color: 'var(--text-primary)' }}>
-                      {item.lead}
-                    </strong>{' '}
-                    {item.text}
-                  </p>
-                </GlassCard>
-              ))}
-            </div>
-
-            <div className="grid shrink-0 grid-cols-2 gap-2">
-              <MetricBadge
-                value="fM – aM"
-                label="LoD"
-                tone="primary"
-                icon={Eye}
-                className="w-full"
-              />
-              <MetricBadge
-                value="10⁸–10¹²×"
-                label="SERS EF"
-                tone="secondary"
-                icon={Sparkles}
-                className="w-full"
-              />
-            </div>
+          <div className="flex shrink-0 flex-col gap-2">
+            {KEY_POINTS.map((item) => (
+              <GlassCard key={item.lead} className="px-4 py-3">
+                <p className="text-[13px] leading-snug lg:text-[13.5px]" style={{ color: 'var(--text-secondary)' }}>
+                  <strong className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                    {item.lead}
+                  </strong>{' '}
+                  {item.text}
+                </p>
+              </GlassCard>
+            ))}
           </div>
 
-          <div className="shrink-0">
-            <ImageHUD
-              src="/assets/images/sers_substrate_sem.jpg"
-              alt="Engineered Au/Ag nanogap array SEM micrograph for SERS amplification"
-              badge="SEM · SERS HOTSPOTS"
-              caption="Engineered Au/Ag nanogap array for Raman amplification"
-              aspectRatio="16 / 7.2"
+          <div className="grid shrink-0 grid-cols-2 gap-2.5">
+            <MetricBadge
+              value="fM – aM"
+              label="LoD"
+              tone="primary"
+              icon={Eye}
+              className="w-full"
+            />
+            <MetricBadge
+              value="10⁸–10¹²×"
+              label="SERS EF"
+              tone="secondary"
+              icon={Sparkles}
+              className="w-full"
             />
           </div>
+
+          <ImageHUD
+            src="/assets/images/sers_substrate_sem.jpg"
+            alt="Engineered Au/Ag nanogap array SEM micrograph for SERS amplification"
+            badge="SEM · SERS HOTSPOTS"
+            caption="Engineered Au/Ag nanogap array for Raman amplification"
+            fillHeight
+            className="lg:flex-1 lg:min-h-0"
+          />
         </motion.div>
 
         {/* Right Column: Interactive Optical Transducer Lab */}
-        <motion.div variants={fadeUpItem} className="min-h-0">
+        <motion.div variants={fadeUpItem} className="lg:min-h-0">
           <OpticalTransducerSimulator />
         </motion.div>
       </div>

@@ -57,7 +57,7 @@ export default function Slide20_KeyTakeaways() {
       variants={staggerContainer}
       initial="hidden"
       animate="visible"
-      className="flex h-full min-h-0 w-full flex-col justify-between gap-3"
+      className="flex w-full flex-col justify-between gap-3 lg:h-full lg:min-h-0"
     >
       {/* Compact Slide Header */}
       <motion.div variants={fadeUpItem} className="shrink-0">
@@ -77,12 +77,12 @@ export default function Slide20_KeyTakeaways() {
 
       {/* Top Animated Narrative Arc Spine */}
       <motion.div variants={fadeUpItem} className="shrink-0">
-        <GlassCard className="relative overflow-hidden px-5 py-2.5">
-          <div className="relative mx-auto flex max-w-[820px] items-center justify-between">
+        <GlassCard className="relative overflow-hidden px-3 py-2.5 sm:px-5">
+          <div className="relative mx-auto flex max-w-[820px] flex-wrap items-center justify-center gap-2 sm:flex-nowrap sm:justify-between">
             {/* Base Connecting Track */}
             <div
               aria-hidden="true"
-              className="absolute inset-x-10 top-1/2 h-0.5 -translate-y-1/2"
+              className="absolute inset-x-10 top-1/2 hidden h-0.5 -translate-y-1/2 sm:block"
               style={{
                 background: 'linear-gradient(90deg, #4338CA, #D97706, #0D9488)',
                 opacity: 0.35,
@@ -92,7 +92,7 @@ export default function Slide20_KeyTakeaways() {
             {/* Gliding Luminous Light Pulse */}
             <motion.div
               aria-hidden="true"
-              className="pointer-events-none absolute left-10 top-1/2 h-2 w-12 -translate-y-1/2 rounded-full"
+              className="pointer-events-none absolute left-10 top-1/2 hidden h-2 w-12 -translate-y-1/2 rounded-full md:block"
               style={{
                 background: 'linear-gradient(90deg, transparent, #0D9488, transparent)',
               }}

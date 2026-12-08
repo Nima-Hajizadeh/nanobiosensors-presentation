@@ -64,7 +64,7 @@ export default function Slide08_NanomaterialsMatrix() {
       variants={staggerContainer}
       initial="hidden"
       animate="visible"
-      className="flex h-full w-full flex-col justify-between gap-3 min-h-0"
+      className="flex w-full flex-col justify-between gap-3 lg:h-full lg:min-h-0"
     >
       {/* Compact Slide Header */}
       <motion.div variants={fadeUpItem} className="shrink-0">
@@ -118,9 +118,56 @@ export default function Slide08_NanomaterialsMatrix() {
         })}
       </motion.div>
 
-      {/* Centerpiece: Interactive 4-Row Comparison Matrix */}
-      <motion.div variants={fadeUpItem} className="flex min-h-0 flex-1 flex-col">
-        <GlassCard className="flex h-full min-h-0 flex-col overflow-hidden p-3 sm:p-4">
+      {/* Centerpiece: Interactive 4-Row Comparison Matrix (Cards on Mobile · Grid Table on md+) */}
+      <motion.div variants={fadeUpItem} className="flex flex-1 flex-col lg:min-h-0">
+        {/* Mobile Stacked Cards (< md) */}
+        <div className="flex flex-col gap-2.5 md:hidden">
+          {MATRIX_ROWS.map((row) => {
+            const isHighlighted = activeFilter === row.id;
+            const isDimmed = activeFilter !== 'all' && !isHighlighted;
+            return (
+              <GlassCard
+                key={row.id}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setActiveFilter((prev) => (prev === row.id ? 'all' : row.id));
+                }}
+                className="cursor-pointer p-3.5 transition-all"
+                style={{
+                  opacity: isDimmed ? 0.5 : 1,
+                  backgroundColor: isHighlighted ? 'var(--bg-elevated)' : 'var(--bg-surface)',
+                  border: isHighlighted ? '1.5px solid var(--accent-primary)' : '1px solid var(--border-subtle)',
+                }}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-display text-sm font-bold" style={{ color: isHighlighted ? 'var(--accent-primary)' : 'var(--text-primary)' }}>
+                    {row.name}
+                  </span>
+                  <span
+                    className="font-mono-sci rounded-md px-2 py-0.5 text-[10.5px] font-bold"
+                    style={{ backgroundColor: 'rgba(13, 148, 136, 0.12)', color: 'var(--accent-secondary)' }}
+                  >
+                    {row.dim}
+                  </span>
+                </div>
+                <p className="mt-1.5 text-xs leading-snug" style={{ color: 'var(--text-primary)' }}>
+                  <strong className="font-semibold">Property:</strong> {row.property}
+                </p>
+                <div className="mt-1.5 flex flex-col gap-0.5 text-[11.5px]">
+                  <span style={{ color: 'var(--accent-primary)' }}>
+                    <strong>Transducer:</strong> {row.transducer}
+                  </span>
+                  <span style={{ color: '#B45309' }}>
+                    <strong>Bottleneck:</strong> {row.bottleneck}
+                  </span>
+                </div>
+              </GlassCard>
+            );
+          })}
+        </div>
+
+        {/* Desktop Interactive Table (md+) */}
+        <GlassCard className="hidden h-full min-h-0 flex-col overflow-hidden p-3 sm:p-4 md:flex">
           <div className="grid grid-cols-[140px_64px_1.35fr_1.15fr_1.15fr] items-center gap-3 rounded-xl px-4 py-2.5"
                style={{ backgroundColor: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)' }}>
             <span className="font-mono-sci text-[10.5px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
@@ -205,9 +252,9 @@ export default function Slide08_NanomaterialsMatrix() {
       {/* Bottom Dynamic Takeaway & Act I -> Act II Narrative Bridge */}
       <motion.div variants={fadeUpItem} className="shrink-0">
         <GlassCard className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5">
-          <div className="flex min-w-0 items-center gap-2 text-xs">
-            <Sparkles size={14} style={{ color: 'var(--accent-secondary)', flexShrink: 0 }} />
-            <span className="truncate font-medium" style={{ color: 'var(--text-primary)' }}>
+          <div className="flex min-w-0 items-start gap-2 text-xs sm:items-center">
+            <Sparkles size={14} style={{ color: 'var(--accent-secondary)', flexShrink: 0, marginTop: 2 }} />
+            <span className="leading-snug font-medium sm:truncate" style={{ color: 'var(--text-primary)' }}>
               {takeawayText}
             </span>
           </div>

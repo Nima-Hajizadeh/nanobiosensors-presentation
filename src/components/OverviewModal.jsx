@@ -74,7 +74,7 @@ export default function OverviewModal({ isOpen, onClose, currentSlideId, onSelec
                     Deck Overview — 21 Slides
                   </h2>
                   <p className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
-                    Click any card to jump directly · Press <span className="font-mono-sci font-semibold">O</span> or <span className="font-mono-sci font-semibold">Esc</span> to close
+                    Click any card to jump directly <span className="hidden sm:inline">· Press <span className="font-mono-sci font-semibold">O</span> or <span className="font-mono-sci font-semibold">Esc</span> to close</span>
                   </p>
                 </div>
               </div>
@@ -119,7 +119,7 @@ export default function OverviewModal({ isOpen, onClose, currentSlideId, onSelec
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-4 gap-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
                     {slides.map((slide) => {
                       const isActive = slide.id === currentSlideId;
                       return (

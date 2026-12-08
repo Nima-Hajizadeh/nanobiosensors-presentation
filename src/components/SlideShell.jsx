@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, LayoutGrid, FileText, Maximize, Minimize, HelpCircle } from 'lucide-react';
 import { DECK_META, SLIDES } from '../data/deckConfig';
@@ -32,8 +32,16 @@ export default function SlideShell({ renderSlide }) {
   const [isNotesOpen, setIsNotesOpen] = useState(false);
   const [isShortcutsOpen, setIsShortcutsOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const mainScrollRef = useRef(null);
+  const touchStartRef = useRef(null);
 
   const currentSlide = SLIDES.find((s) => s.id === currentId) || SLIDES[0];
+
+  useEffect(() => {
+    if (mainScrollRef.current) {
+      mainScrollRef.current.scrollTop = 0;
+    }
+  }, [currentId]);
 
   const goToSlide = useCallback(
     (nextId) => {
@@ -158,15 +166,48 @@ export default function SlideShell({ renderSlide }) {
 
   const progressPct = (currentId / DECK_META.totalSlides) * 100;
 
+  const handleTouchStart = (e) => {
+    if (isOverviewOpen || isNotesOpen || isShortcutsOpen || e.touches.length !== 1) {
+      touchStartRef.current = null;
+      return;
+    }
+    const target = e.target;
+    const isBlocked = Boolean(
+      target?.closest?.('input, textarea, select, [role="slider"], .overflow-x-auto')
+    );
+    const touch = e.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY, ignore: isBlocked };
+  };
+
+  const handleTouchEnd = (e) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || start.ignore || !e.changedTouches || e.changedTouches.length === 0) return;
+    const touch = e.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 40) {
+      if (dx < 0) {
+        goToSlide(currentId + 1);
+      } else {
+        goToSlide(currentId - 1);
+      }
+    }
+  };
+
   return (
-    <div className="relative flex h-screen w-screen flex-col overflow-hidden select-none">
+    <div
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className="relative flex h-[100dvh] w-full flex-col overflow-hidden select-none"
+    >
       <AmbientField act={currentSlide.act} />
 
       {/* Slim Top Bar */}
-      <header className="relative z-20 flex h-12 shrink-0 items-center justify-between px-6 sm:px-10">
-        <div className="flex items-center gap-3 min-w-0">
+      <header className="relative z-20 flex h-13 shrink-0 items-center justify-between px-3.5 sm:h-12 sm:px-6 lg:px-10">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <span
-            className="font-mono-sci inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-semibold tracking-wider"
+            className="font-mono-sci inline-flex max-w-[165px] items-center gap-1.5 truncate rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-wider sm:max-w-none sm:gap-2 sm:px-3 sm:text-[11px]"
             style={{
               backgroundColor: 'var(--bg-surface)',
               backdropFilter: 'var(--surface-backdrop)',
@@ -175,7 +216,7 @@ export default function SlideShell({ renderSlide }) {
             }}
           >
             <span
-              className="h-1.5 w-1.5 rounded-full"
+              className="h-1.5 w-1.5 shrink-0 rounded-full"
               style={{
                 backgroundColor:
                   currentSlide.act === 2
@@ -185,11 +226,11 @@ export default function SlideShell({ renderSlide }) {
                     : 'var(--accent-primary)',
               }}
             />
-            {currentSlide.actLabel}
+            <span className="truncate">{currentSlide.actLabel}</span>
           </span>
 
           <span
-            className="font-mono-sci hidden truncate text-[11px] font-medium tracking-wider sm:inline"
+            className="font-mono-sci hidden truncate text-[11px] font-medium tracking-wider md:inline"
             style={{ color: 'var(--text-secondary)' }}
           >
             {currentSlide.kicker}
@@ -197,22 +238,23 @@ export default function SlideShell({ renderSlide }) {
         </div>
 
         {/* Unobtrusive Top-Right Controls */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1.5">
           <button
             type="button"
             onClick={() => setIsOverviewOpen(true)}
             title="Overview Grid (O)"
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors"
+            aria-label="Overview Grid"
+            className="inline-flex min-h-[40px] min-w-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors sm:min-h-0 sm:min-w-0"
             style={{
               backgroundColor: 'var(--bg-surface)',
               border: '1px solid var(--border-subtle)',
               color: 'var(--text-primary)',
             }}
           >
-            <LayoutGrid size={13} style={{ color: 'var(--accent-primary)' }} />
+            <LayoutGrid size={14} style={{ color: 'var(--accent-primary)' }} />
             <span className="hidden sm:inline">Overview</span>
             <kbd
-              className="font-mono-sci rounded px-1 text-[10px]"
+              className="font-mono-sci hidden rounded px-1 text-[10px] sm:inline"
               style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}
             >
               O
@@ -223,17 +265,18 @@ export default function SlideShell({ renderSlide }) {
             type="button"
             onClick={() => setIsNotesOpen((v) => !v)}
             title="Notes & Guide (N)"
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors"
+            aria-label="Notes & Guide"
+            className="inline-flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors sm:min-h-0"
             style={{
               backgroundColor: isNotesOpen ? 'var(--bg-elevated)' : 'var(--bg-surface)',
               border: isNotesOpen ? '1px solid var(--accent-primary)' : '1px solid var(--border-subtle)',
               color: 'var(--text-primary)',
             }}
           >
-            <FileText size={13} style={{ color: 'var(--accent-secondary)' }} />
-            <span className="hidden sm:inline">Notes &amp; Guide</span>
+            <FileText size={14} style={{ color: 'var(--accent-secondary)' }} />
+            <span>Guide</span>
             <kbd
-              className="font-mono-sci rounded px-1 text-[10px]"
+              className="font-mono-sci hidden rounded px-1 text-[10px] sm:inline"
               style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)' }}
             >
               N
@@ -245,7 +288,7 @@ export default function SlideShell({ renderSlide }) {
             onClick={() => setIsShortcutsOpen((v) => !v)}
             title="Keyboard Shortcuts (? or H)"
             aria-label="Keyboard Shortcuts"
-            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg transition-colors"
+            className="hidden h-7 w-7 cursor-pointer items-center justify-center rounded-lg transition-colors sm:inline-flex"
             style={{
               backgroundColor: isShortcutsOpen ? 'var(--bg-elevated)' : 'var(--bg-surface)',
               border: isShortcutsOpen ? '1px solid var(--accent-primary)' : '1px solid var(--border-subtle)',
@@ -260,21 +303,25 @@ export default function SlideShell({ renderSlide }) {
             onClick={toggleFullscreen}
             title="Toggle Fullscreen (F)"
             aria-label="Toggle Fullscreen"
-            className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg transition-colors"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg transition-colors sm:h-7 sm:w-7"
             style={{
               backgroundColor: 'var(--bg-surface)',
               border: '1px solid var(--border-subtle)',
               color: 'var(--text-primary)',
             }}
           >
-            {isFullscreen ? <Minimize size={13} /> : <Maximize size={13} />}
+            {isFullscreen ? <Minimize size={14} /> : <Maximize size={14} />}
           </button>
         </div>
       </header>
 
-      {/* Main Stage (Zero-Scroll Locked) */}
-      <main className="relative z-10 flex min-h-0 flex-1 items-center justify-center px-6 py-2 sm:px-10 sm:py-3">
-        <div className="relative h-full w-full max-w-[1320px] min-h-0">
+      {/* Main Stage (Desktop Zero-Scroll Locked · Mobile Smooth Scrollable) */}
+      <main
+        ref={mainScrollRef}
+        className="relative z-10 flex min-h-0 flex-1 items-start justify-center overflow-x-hidden overflow-y-auto px-3.5 py-2.5 sm:px-6 lg:items-center lg:overflow-hidden lg:px-10 lg:py-3"
+        style={{ WebkitOverflowScrolling: 'touch' }}
+      >
+        <div className="relative w-full max-w-[1320px] pb-3 lg:h-full lg:min-h-0 lg:pb-0">
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={currentId}
@@ -283,7 +330,7 @@ export default function SlideShell({ renderSlide }) {
               initial="enter"
               animate="center"
               exit="exit"
-              className="h-full w-full min-h-0"
+              className="w-full lg:h-full lg:min-h-0"
             >
               {renderSlide(currentSlide)}
             </motion.div>
@@ -292,8 +339,8 @@ export default function SlideShell({ renderSlide }) {
       </main>
 
       {/* Slim Bottom Bar + Animated Progress Line */}
-      <footer className="relative z-20 flex h-11 shrink-0 flex-col justify-end">
-        <div className="mx-6 sm:mx-10">
+      <footer className="relative z-20 flex h-13 shrink-0 flex-col justify-end sm:h-11">
+        <div className="mx-3.5 sm:mx-6 lg:mx-10">
           <div
             className="h-[2.5px] w-full overflow-hidden rounded-full"
             style={{ backgroundColor: 'rgba(67, 56, 202, 0.10)' }}
@@ -309,12 +356,12 @@ export default function SlideShell({ renderSlide }) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between px-6 py-2 sm:px-10">
+        <div className="flex items-center justify-between px-3.5 py-1.5 sm:px-6 sm:py-2 lg:px-10">
           <span className="text-[11px] font-medium" style={{ color: 'var(--text-secondary)' }}>
-            Nanobiosensors · Scientific Seminar
+            Nanobiosensors
           </span>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5">
             <span
               className="font-mono-sci text-xs font-semibold tabular-nums"
               style={{ color: 'var(--text-primary)' }}
@@ -322,34 +369,34 @@ export default function SlideShell({ renderSlide }) {
               {String(currentId).padStart(2, '0')} / {DECK_META.totalSlides}
             </span>
 
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1.5 sm:gap-1">
               <button
                 type="button"
                 onClick={() => goToSlide(currentId - 1)}
                 disabled={currentId === 1}
                 aria-label="Previous slide"
-                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg transition-opacity disabled:cursor-not-allowed disabled:opacity-35"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg transition-opacity disabled:cursor-not-allowed disabled:opacity-35 sm:h-7 sm:w-7"
                 style={{
                   backgroundColor: 'var(--bg-surface)',
                   border: '1px solid var(--border-subtle)',
                   color: 'var(--text-primary)',
                 }}
               >
-                <ChevronLeft size={15} />
+                <ChevronLeft size={16} />
               </button>
               <button
                 type="button"
                 onClick={() => goToSlide(currentId + 1)}
                 disabled={currentId === DECK_META.totalSlides}
                 aria-label="Next slide"
-                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg transition-opacity disabled:cursor-not-allowed disabled:opacity-35"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg transition-opacity disabled:cursor-not-allowed disabled:opacity-35 sm:h-7 sm:w-7"
                 style={{
                   backgroundColor: 'var(--bg-surface)',
                   border: '1px solid var(--border-subtle)',
                   color: 'var(--text-primary)',
                 }}
               >
-                <ChevronRight size={15} />
+                <ChevronRight size={16} />
               </button>
             </div>
           </div>

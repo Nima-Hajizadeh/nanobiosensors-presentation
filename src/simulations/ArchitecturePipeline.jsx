@@ -182,9 +182,9 @@ export default function ArchitecturePipeline() {
   const isTraveling = pulsePhase === 'traveling';
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col justify-between gap-3">
+    <div className="flex flex-1 flex-col justify-between gap-3 lg:min-h-0">
       {/* Main 4-Stage Pipeline Card */}
-      <GlassCard className="flex min-h-0 flex-1 flex-col justify-between gap-2.5 p-4">
+      <GlassCard className="flex flex-1 flex-col justify-between gap-2.5 p-4 lg:min-h-0">
         {/* Top Control & Status Strip */}
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
@@ -226,11 +226,11 @@ export default function ArchitecturePipeline() {
           </span>
         </div>
 
-        {/* Crisp 4-Stage Vector SVG Pipeline */}
-        <div className="flex min-h-0 flex-1 items-center justify-center">
+        {/* Crisp 4-Stage Vector SVG Pipeline (Scrollable on Narrow Mobile · Locked Fit on sm+) */}
+        <div className="w-full overflow-x-auto pb-1 sm:flex sm:min-h-0 sm:flex-1 sm:items-center sm:justify-center sm:overflow-visible sm:pb-0">
           <svg
             viewBox="0 0 1160 276"
-            className="h-full max-h-[300px] w-full"
+            className="min-w-[740px] w-full sm:h-full sm:max-h-[300px] sm:min-w-0"
             role="img"
             aria-label="4-stage nanobiosensor signal chain: Analyte, Bioreceptor, Nano-Transducer, and Signal Readout"
           >
@@ -650,6 +650,9 @@ export default function ArchitecturePipeline() {
               </g>
             )}
           </svg>
+        </div>
+        <div className="text-center font-mono-sci text-[10px] font-medium sm:hidden" style={{ color: 'var(--text-secondary)' }}>
+          ← Swipe diagram horizontally to view all 4 stages →
         </div>
       </GlassCard>
 

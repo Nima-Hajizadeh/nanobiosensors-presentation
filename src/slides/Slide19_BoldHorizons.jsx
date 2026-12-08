@@ -14,7 +14,7 @@ export default function Slide19_BoldHorizons() {
       variants={staggerContainer}
       initial="hidden"
       animate="visible"
-      className="flex h-full min-h-0 w-full flex-col gap-2.5"
+      className="flex w-full flex-col gap-2.5 lg:h-full lg:min-h-0"
     >
       {/* Compact Slide Header */}
       <motion.div variants={fadeUpItem} className="shrink-0">
@@ -43,7 +43,7 @@ export default function Slide19_BoldHorizons() {
         <motion.div variants={fadeUpItem} className="flex min-h-0 flex-col justify-between gap-3">
           {/* Top Card (~60%): Green & Biodegradable Paper Microfluidics */}
           <GlassCard className="flex min-h-0 flex-1 flex-col justify-between gap-2 p-4">
-            <div className="flex shrink-0 items-center justify-between gap-2">
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
                 <Leaf size={14} style={{ color: '#0F766E' }} />
                 <h3 className="font-display text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
@@ -192,7 +192,7 @@ export default function Slide19_BoldHorizons() {
               THE 15-YEAR PARADIGM SHIFT
             </span>
 
-            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+            <div className="grid grid-cols-1 items-center gap-2 sm:grid-cols-[1fr_auto_1fr]">
               <div className="rounded-xl px-2.5 py-2 text-center" style={{ backgroundColor: 'var(--bg-elevated)' }}>
                 <div className="font-display text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
                   Reactive Central Lab
@@ -205,7 +205,7 @@ export default function Slide19_BoldHorizons() {
               <motion.div
                 animate={{ x: [0, 4, 0] }}
                 transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-                className="flex h-8 w-8 items-center justify-center rounded-full text-white"
+                className="mx-auto flex h-8 w-8 rotate-90 items-center justify-center rounded-full text-white sm:rotate-0"
                 style={{ background: 'linear-gradient(135deg, #4338CA, #0D9488)' }}
               >
                 <ArrowRight size={15} />

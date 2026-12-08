@@ -35,7 +35,7 @@ export default function Slide12_BiofoulingDebye() {
       variants={staggerContainer}
       initial="hidden"
       animate="visible"
-      className="flex h-full min-h-0 w-full flex-col gap-2.5"
+      className="flex w-full flex-col gap-2.5 lg:h-full lg:min-h-0"
     >
       {/* Compact Slide Header */}
       <motion.div variants={fadeUpItem} className="shrink-0">
@@ -75,7 +75,7 @@ export default function Slide12_BiofoulingDebye() {
             </p>
           </GlassCard>
 
-          <div className="grid min-h-0 flex-1 grid-rows-3 gap-2">
+          <div className="grid gap-2 lg:min-h-0 lg:flex-1 lg:grid-rows-3">
             {THREE_STEP_LOGIC.map((item) => (
               <GlassCard key={item.step} className="flex items-center gap-3 px-3.5 py-2.5">
                 <span

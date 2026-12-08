@@ -12,7 +12,7 @@ export default function Slide17_GlucoseAbbott() {
       variants={staggerContainer}
       initial="hidden"
       animate="visible"
-      className="flex h-full min-h-0 w-full flex-col gap-2.5"
+      className="flex w-full flex-col gap-2.5 lg:h-full lg:min-h-0"
     >
       {/* Compact Slide Header */}
       <motion.div variants={fadeUpItem} className="shrink-0">

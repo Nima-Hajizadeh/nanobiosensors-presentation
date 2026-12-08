@@ -24,7 +24,7 @@ export default function ScaleUpYieldVisual() {
   };
 
   return (
-    <GlassCard className="flex h-full min-h-0 flex-col justify-between gap-3 p-4">
+    <GlassCard className="flex flex-col justify-between gap-3 p-4 lg:h-full lg:min-h-0">
       {/* Mode Toggle Header */}
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2">
         <span className="font-mono-sci text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>

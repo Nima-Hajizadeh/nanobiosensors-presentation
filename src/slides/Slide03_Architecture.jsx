@@ -8,7 +8,7 @@ export default function Slide03_Architecture() {
       variants={staggerContainer}
       initial="hidden"
       animate="visible"
-      className="flex h-full w-full flex-col gap-3 min-h-0"
+      className="flex w-full flex-col gap-3 lg:h-full lg:min-h-0"
     >
       {/* Compact Slide Header */}
       <motion.div variants={fadeUpItem} className="shrink-0">

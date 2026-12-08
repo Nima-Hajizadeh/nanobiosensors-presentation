@@ -34,7 +34,7 @@ export default function Slide13_Manufacturing() {
       variants={staggerContainer}
       initial="hidden"
       animate="visible"
-      className="flex h-full min-h-0 w-full flex-col gap-2.5"
+      className="flex w-full flex-col gap-2.5 lg:h-full lg:min-h-0"
     >
       {/* Compact Slide Header */}
       <motion.div variants={fadeUpItem} className="shrink-0">
@@ -55,7 +55,7 @@ export default function Slide13_Manufacturing() {
       {/* Main 2-Column Split (38% Left / 62% Right) */}
       <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-[38fr_62fr]">
         {/* Left Column: 3 Roomy Quantitative Hurdle Cards */}
-        <motion.div variants={fadeUpItem} className="grid min-h-0 grid-rows-3 gap-3">
+        <motion.div variants={fadeUpItem} className="grid gap-3 lg:min-h-0 lg:grid-rows-3">
           {HURDLE_CARDS.map((item) => {
             const Icon = item.icon;
             return (

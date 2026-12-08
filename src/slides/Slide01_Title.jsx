@@ -26,26 +26,13 @@ export default function Slide01_Title() {
       variants={staggerContainer}
       initial="hidden"
       animate="visible"
-      className="grid h-full w-full grid-cols-1 items-center gap-6 lg:grid-cols-[56fr_44fr]"
+      className="grid w-full grid-cols-1 items-center gap-6 py-2 lg:h-full lg:grid-cols-[56fr_44fr] lg:py-0"
     >
       {/* Left 56%: Editorial Typography & 3-Act Strip */}
-      <div className="flex flex-col justify-center gap-5 pr-2">
-        <motion.div variants={fadeUpItem}>
-          <span
-            className="font-mono-sci inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[11px] font-semibold tracking-widest"
-            style={{
-              backgroundColor: 'var(--bg-elevated)',
-              color: 'var(--accent-primary)',
-              border: '1px solid var(--border-subtle)',
-            }}
-          >
-            NANOBIOSENSORS · SCIENTIFIC SEMINAR · 40 MIN
-          </span>
-        </motion.div>
-
+      <div className="flex flex-col justify-center gap-5 lg:pr-2">
         <motion.div variants={fadeUpItem}>
           <h1
-            className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl xl:text-[54px]"
+            className="font-display text-3xl font-extrabold tracking-tight sm:text-5xl xl:text-[54px]"
             style={{ lineHeight: 1.07, letterSpacing: '-0.028em' }}
           >
             <span className="block" style={{ color: 'var(--text-primary)' }}>
@@ -113,13 +100,13 @@ export default function Slide01_Title() {
             className="font-mono-sci mt-1 text-[11.5px] tracking-wide"
             style={{ color: 'var(--text-secondary)' }}
           >
-            Instructor: Prof. Mohammad Doroudian &nbsp;|&nbsp; Scientific Seminar &nbsp;|&nbsp; 2026
+            Instructor: Dr. Mohammad Doroudian &nbsp;|&nbsp; 2026
           </p>
         </motion.div>
       </div>
 
       {/* Right 44%: Living Nanoscale Centerpiece */}
-      <motion.div variants={fadeUpItem} className="flex h-full min-h-0 items-center justify-center">
+      <motion.div variants={fadeUpItem} className="flex min-h-0 items-center justify-center lg:h-full">
         <NanoCoreHero />
       </motion.div>
     </motion.div>

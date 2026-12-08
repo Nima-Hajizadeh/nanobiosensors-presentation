@@ -50,7 +50,7 @@ export default function CrisprAiFutureLab() {
   };
 
   return (
-    <GlassCard className="flex h-full min-h-0 flex-col justify-between gap-2.5 p-4">
+    <GlassCard className="flex flex-col justify-between gap-2.5 p-4 lg:h-full lg:min-h-0">
       {/* Top 2-Tab Selector */}
       <div
         className="grid shrink-0 grid-cols-2 gap-1.5 rounded-xl p-1"

@@ -339,7 +339,7 @@ export default function NeedleHaystackScanner() {
   const isLocked = phase === 'locked';
 
   return (
-    <GlassCard className="flex h-full min-h-0 flex-col justify-between gap-2.5 p-4">
+    <GlassCard className="flex flex-col justify-between gap-2.5 p-4 lg:h-full lg:min-h-0">
       {/* Top Bar: Chamber Title & Live Status Pill */}
       <div className="flex shrink-0 items-center justify-between gap-2">
         <div className="flex items-center gap-2">
