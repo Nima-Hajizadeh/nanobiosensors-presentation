@@ -45,30 +45,30 @@ const INTERFERENT_LANES = [
 
 function TargetShape({ type, fill = 'url(#targetSphere)' }) {
   if (type === 'enzymes') {
-    // Complementary wedge key matching enzyme active-site notch
+    // Exact 16 : 6.5 wedge key with tip at (0,0) matching enzyme notch apex at x=445
     return (
       <polygon
-        points="-10,-6 6,0 -10,6 -7,0"
+        points="-16,-6.2 0,0 -16,6.2 -12.5,0"
         fill={fill}
         stroke="#FFFFFF"
-        strokeWidth="1.4"
+        strokeWidth="1.2"
         strokeLinejoin="round"
       />
     );
   }
   if (type === 'antibodies') {
-    // Complementary diamond/arrowhead antigen fitting flush inside Y-cleft
+    // Complementary kite/diamond antigen with tip at (0,0) seated flush inside Y-cleft (445)
     return (
       <polygon
-        points="-7,0 0,-8.5 9,0 0,8.5"
+        points="-15,0 -8,-6.0 0,0 -8,6.0"
         fill={fill}
         stroke="#FFFFFF"
-        strokeWidth="1.4"
+        strokeWidth="1.2"
         strokeLinejoin="round"
       />
     );
   }
-  // Aptamer complementary spherical biomarker
+  // Aptamer complementary spherical biomarker centered cleanly inside C-hairpin pocket
   return (
     <circle
       cx="0"
@@ -76,7 +76,7 @@ function TargetShape({ type, fill = 'url(#targetSphere)' }) {
       r="7.5"
       fill={fill}
       stroke="#FFFFFF"
-      strokeWidth="1.4"
+      strokeWidth="1.2"
     />
   );
 }
@@ -323,7 +323,7 @@ export default function ArchitecturePipeline() {
               </g>
 
               {/* Legend pills */}
-              <g transform="translate(48, 237) scale(0.75)">
+              <g transform="translate(50, 237) scale(0.75)">
                 <TargetShape type={activeReceptor} fill="#0D9488" />
               </g>
               <text x="59" y="241" fill="#1E1B4B" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="600">
@@ -384,7 +384,7 @@ export default function ArchitecturePipeline() {
                   {TARGET_LANES.map((lane) => (
                     <motion.circle
                       key={lane.id}
-                      cx={436}
+                      cx={441}
                       cy={lane.dockY}
                       r="10"
                       fill="none"
@@ -605,10 +605,10 @@ export default function ArchitecturePipeline() {
                 {TARGET_LANES.map((t) => {
                   const dockX =
                     activeReceptor === 'enzymes'
-                      ? 438
+                      ? 445
                       : activeReceptor === 'antibodies'
-                        ? 437
-                        : 439;
+                        ? 445
+                        : 441.5;
                   return (
                     <motion.g
                       key={`${activeReceptor}-${t.id}`}
@@ -620,7 +620,7 @@ export default function ArchitecturePipeline() {
                         ease: EASE_SCI,
                       }}
                     >
-                      <circle r="11" fill="#0D9488" opacity="0.2" />
+                      <circle cx={activeReceptor === 'aptamers' ? 0 : -8} cy="0" r="10.5" fill="#0D9488" opacity="0.2" />
                       <TargetShape type={activeReceptor} />
                     </motion.g>
                   );
@@ -632,9 +632,9 @@ export default function ArchitecturePipeline() {
                     key={inf.id}
                     initial={{ x: 158, y: inf.startY, opacity: 0.85, rotate: 0 }}
                     animate={{
-                      x: [158, 412, 342],
+                      x: [158, 422, 344],
                       y: [inf.startY, inf.startY, inf.deflectY],
-                      opacity: [0.85, 0.92, 0],
+                      opacity: [0.85, 0.95, 0],
                       rotate: [0, 35, 165],
                     }}
                     transition={{

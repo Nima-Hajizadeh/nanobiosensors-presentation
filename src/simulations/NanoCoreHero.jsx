@@ -3,7 +3,7 @@ import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
 const RECEPTOR_ANGLES = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
 const DOCK_ANGLE_DEG = 60; // Top-right Y-antibody angle (clockwise from 12 o'clock)
-const DOCK_RADIUS = 96.5; // Exact pocket center tangent inside Y-antibody arms
+const DOCK_RADIUS = 100; // Exact pocket tangent center nestled flush inside Y-arms (vertex=88, arms extend to 104)
 
 const FLOATING_TARGETS = [
   { id: 't1', x: 356, y: 108, dx: -10, dy: 8, dur: 5.2, r: 6.5, isPrimary: true },
@@ -27,32 +27,52 @@ export default function NanoCoreHero() {
   const shiftX = useTransform(springX, [-0.5, 0.5], [-8, 8]);
   const shiftY = useTransform(springY, [-0.5, 0.5], [-8, 8]);
 
-  const triggerDock = useCallback(() => {
-    setIsDocked(true);
-    setPulseKey((k) => k + 1);
+  const timerRef = useRef([]);
+
+  const clearCycleTimers = useCallback(() => {
+    timerRef.current.forEach((id) => clearTimeout(id));
+    timerRef.current = [];
   }, []);
 
-  // Periodic subtle binding pulse cycle
-  useEffect(() => {
-    const initialTimer = setTimeout(() => {
-      triggerDock();
-    }, 1500);
-
-    const interval = setInterval(() => {
-      setIsDocked((prev) => {
-        if (!prev) {
-          setPulseKey((k) => k + 1);
-          return true;
+  const startDockCycle = useCallback(
+    (dockImmediately = false) => {
+      clearCycleTimers();
+      if (dockImmediately) {
+        setIsDocked(true);
+        setPulseKey((k) => k + 1);
+      }
+      const scheduleLoop = (initiallyDocked) => {
+        if (initiallyDocked) {
+          // Hold docked state visibly for 2.8s before releasing & restarting
+          const tRelease = setTimeout(() => {
+            setIsDocked(false);
+            const tRedock = setTimeout(() => {
+              setIsDocked(true);
+              setPulseKey((k) => k + 1);
+              scheduleLoop(true);
+            }, 2200);
+            timerRef.current.push(tRedock);
+          }, 2800);
+          timerRef.current.push(tRelease);
+        } else {
+          const tDock = setTimeout(() => {
+            setIsDocked(true);
+            setPulseKey((k) => k + 1);
+            scheduleLoop(true);
+          }, 1200);
+          timerRef.current.push(tDock);
         }
-        return false;
-      });
-    }, 3600);
+      };
+      scheduleLoop(dockImmediately);
+    },
+    [clearCycleTimers]
+  );
 
-    return () => {
-      clearTimeout(initialTimer);
-      clearInterval(interval);
-    };
-  }, [triggerDock]);
+  // Subtle repeating float -> 2.8s flush lock-in cycle
+  useEffect(() => {
+    startDockCycle(false);
+    return () => clearCycleTimers();
+  }, [startDockCycle, clearCycleTimers]);
 
   const handleMouseMove = (e) => {
     if (!containerRef.current) return;
@@ -86,11 +106,7 @@ export default function NanoCoreHero() {
         aria-label="Interactive functionalized nanoparticle illustration — click to trigger target binding signal"
         onClick={(e) => {
           e.stopPropagation();
-          if (isDocked) {
-            setPulseKey((k) => k + 1);
-          } else {
-            triggerDock();
-          }
+          startDockCycle(true);
         }}
         style={{ rotateX, rotateY }}
         className="group relative flex w-full max-w-[440px] cursor-pointer flex-col items-center justify-center rounded-3xl p-2 focus:outline-none"
@@ -234,7 +250,7 @@ export default function NanoCoreHero() {
                         opacity={isDockSite && isDocked ? 1 : 0.78}
                       >
                         <line x1="230" y1="164" x2="230" y2="142" />
-                        <path d="M 220 129 L 230 142 L 240 129" />
+                        <path d="M 218 126 L 230 142 L 242 126" />
                       </g>
                     )}
                   </g>
