@@ -136,9 +136,12 @@ export default function SlideShell({ renderSlide }) {
         if (el.getAttribute && el.getAttribute('role') === 'slider') return true;
         return false;
       };
+      const isInteractiveInStageOrDialog = (el) =>
+        isSliderOrInput(el) ||
+        Boolean(el?.closest?.('main, [role="dialog"]') && isInteractiveElement(el));
 
       if (key === 'ArrowRight' || key === 'PageDown') {
-        if (isSliderOrInput(active) || isSliderOrInput(target)) return;
+        if (isInteractiveInStageOrDialog(active) || isInteractiveInStageOrDialog(target)) return;
         e.preventDefault();
         goToSlide(currentId + 1);
       } else if (key === ' ') {
@@ -146,15 +149,15 @@ export default function SlideShell({ renderSlide }) {
         e.preventDefault();
         goToSlide(currentId + 1);
       } else if (key === 'ArrowLeft' || key === 'PageUp') {
-        if (isSliderOrInput(active) || isSliderOrInput(target)) return;
+        if (isInteractiveInStageOrDialog(active) || isInteractiveInStageOrDialog(target)) return;
         e.preventDefault();
         goToSlide(currentId - 1);
       } else if (key === 'Home') {
-        if (isSliderOrInput(active) || isSliderOrInput(target)) return;
+        if (isInteractiveInStageOrDialog(active) || isInteractiveInStageOrDialog(target)) return;
         e.preventDefault();
         goToSlide(1);
       } else if (key === 'End') {
-        if (isSliderOrInput(active) || isSliderOrInput(target)) return;
+        if (isInteractiveInStageOrDialog(active) || isInteractiveInStageOrDialog(target)) return;
         e.preventDefault();
         goToSlide(DECK_META.totalSlides);
       }

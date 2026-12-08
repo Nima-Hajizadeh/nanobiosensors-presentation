@@ -91,7 +91,7 @@ export default function SpeakerNotesDrawer({ isOpen, onClose, slide }) {
               type="button"
               onClick={onClose}
               aria-label="Close speaker notes"
-              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg sm:h-7 sm:w-7"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
                 color: 'var(--text-primary)',

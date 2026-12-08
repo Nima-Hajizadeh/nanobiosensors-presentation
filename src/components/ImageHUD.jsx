@@ -145,7 +145,7 @@ export default function ImageHUD({
             type="button"
             onClick={handleOpenZoom}
             aria-label="Zoom micrograph"
-            className="absolute top-2.5 right-2.5 flex h-7 w-7 cursor-pointer items-center justify-center rounded-md transition-transform hover:scale-105"
+            className="absolute top-2.5 right-2.5 flex h-10 w-10 cursor-pointer items-center justify-center rounded-md transition-transform hover:scale-105 sm:h-7 sm:w-7"
             style={{
               backgroundColor: 'var(--bg-surface)',
               backdropFilter: 'blur(8px)',
@@ -175,6 +175,9 @@ export default function ImageHUD({
       <AnimatePresence>
         {isZoomed && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={caption}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -183,7 +186,7 @@ export default function ImageHUD({
               e.stopPropagation();
               setIsZoomed(false);
             }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-8"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8"
             style={{
               backgroundColor: 'rgba(15, 23, 42, 0.55)',
               backdropFilter: 'blur(8px)',
@@ -222,7 +225,7 @@ export default function ImageHUD({
                   type="button"
                   onClick={() => setIsZoomed(false)}
                   aria-label="Close zoom"
-                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg"
+                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg sm:h-8 sm:w-8"
                   style={{
                     backgroundColor: 'var(--bg-elevated)',
                     color: 'var(--text-primary)',

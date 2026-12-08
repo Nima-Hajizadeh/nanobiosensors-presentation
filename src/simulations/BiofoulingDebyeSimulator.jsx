@@ -358,7 +358,11 @@ export default function BiofoulingDebyeSimulator() {
               fontSize="10"
               fontWeight="700"
             >
-              {isBlood ? 'SENSING REACH λ_D ≈ 0.7 nm (CHARGES SCREENED)' : 'SENSING REACH λ_D ≈ 7.3 nm (WIDE WINDOW)'}
+              {isBlood
+                ? isAptamer
+                  ? 'SENSING REACH λ_D ≈ 0.7 nm (APTAMER INSIDE λ_D)'
+                  : 'SENSING REACH λ_D ≈ 0.7 nm (CHARGES SCREENED)'
+                : 'SENSING REACH λ_D ≈ 7.3 nm (WIDE WINDOW)'}
             </text>
           </motion.g>
 

@@ -434,8 +434,8 @@ export default function QuantumDotSimulator() {
               >
                 <Radio size={12} />
                 {targetBound
-                  ? 'FRET EFF: < 2% · SIGNAL: ON'
-                  : 'FRET EFF: ~91% · FLUORESCENCE: OFF'}
+                  ? 'FRET EFF: ~0.9% (< 1%) · SIGNAL: ON'
+                  : 'FRET EFF: ~94% · FLUORESCENCE: OFF'}
               </span>
             </div>
 

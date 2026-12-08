@@ -6,9 +6,9 @@ import { EASE_SCI } from '../utils/motion';
 
 const MASS_STEPS = [
   { step: 0, dm: '0', df: '0', freqLabel: '5.000000 MHz', waveCycles: 6.2, speed: 1 },
-  { step: 1, dm: '240', df: '−42', freqLabel: '4.999958 MHz', waveCycles: 4.9, speed: 0.78 },
-  { step: 2, dm: '480', df: '−85', freqLabel: '4.999915 MHz', waveCycles: 3.7, speed: 0.58 },
-  { step: 3, dm: '720', df: '−128', freqLabel: '4.999872 MHz', waveCycles: 2.6, speed: 0.42 },
+  { step: 1, dm: '240', df: '−14', freqLabel: '4.999986 MHz', waveCycles: 4.9, speed: 0.78 },
+  { step: 2, dm: '480', df: '−27', freqLabel: '4.999973 MHz', waveCycles: 3.7, speed: 0.58 },
+  { step: 3, dm: '720', df: '−41', freqLabel: '4.999959 MHz', waveCycles: 2.6, speed: 0.42 },
 ];
 
 const MOLECULE_X = [116, 162, 208, 254, 300, 346];
